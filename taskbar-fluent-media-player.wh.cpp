@@ -1,6 +1,6 @@
 // ==WindhawkMod==
-// @id                  taskbar-fluent-media-player
-// @name                Taskbar Fluent Media Player
+// @id                  taskbar-fluent-media-player-fork
+// @name                Taskbar Fluent Media Player - Fork
 // @description         A media player built into the Windows 11 taskbar in native Fluent Design: album art, track info, media controls, synced lyrics, an audio visualizer and a mini player popup.
 // @description:ru-RU   Медиаплеер, встроенный в панель задач Windows 11 в стиле Fluent Design: обложка альбома, информация о треке, управление воспроизведением, синхронный текст песни, аудиовизуализатор и мини-плеер.
 // @version             1.7.1
@@ -2232,6 +2232,192 @@ Special thanks to our [testers community](https://discord.gg/vdSrFVMY6J). We wou
     - bar: Bar
     - pill: Pill
     - wave: Wave
+  - miniPlayerHeight: 0
+    $name: Menu height (px)
+    $description: 0 fits the content. Set a height to give the card a fixed size; content stays aligned inside it.
+  - miniPlayerPadding: 16
+    $name: Menu padding (px)
+    $description: Space inside the card on the left, right and top. The bottom uses its own setting so the icon tray can stay flush.
+  - miniPlayerPaddingBottom: 0
+    $name: Menu bottom padding (px)
+  - miniPlayerSpacing: 0
+    $name: Menu part spacing (px)
+    $description: Extra space between the cover, song info, seek bar, buttons and session list.
+  - miniPlayerContentAlign: auto
+    $name: Content horizontal alignment
+    $options:
+    - auto: Auto
+    - left: Left
+    - center: Center
+    - right: Right
+  - miniPlayerContentVAlign: top
+    $name: Content vertical alignment
+    $options:
+    - top: Top
+    - center: Center
+    - bottom: Bottom
+  - miniPlayerOuterMargin: 13
+    $name: Card margin (px)
+    $description: Transparent space around the card inside the popup.
+  - miniPlayerBorderThickness: 1
+    $name: Card border thickness (px)
+  - miniPlayerBorderColor: ""
+    #! $showIf: {settingsView: full}
+    $name: Card border color (R G B or empty)
+    $description: Empty uses the theme edge. Supports light$dark, gradients with >, album and accent color codes.
+  - miniPlayerBorderOpacity: 30
+    #! $showIf: {settingsView: full}
+    $name: Card border opacity (0-100)
+  - miniPlayerHoverScale: 100
+    $name: Grow on hover (%)
+    $description: Scales the whole card while the pointer is over it. 100 is off, up to 115.
+  - miniPlayerPartOrder: "art,title,artist,seek,controls,visualizer,sessions,lyrics"
+    #! $showIf: {settingsView: full}
+    $name: Full-layout part order
+    $description: Comma-separated order for the Full layout. Known parts are art, title, artist, seek, controls, visualizer, sessions and lyrics.
+  - miniPlayerShowCover: true
+    $name: Show cover art
+  - miniPlayerShowTitle: true
+    $name: Show song title
+  - miniPlayerShowArtist: true
+    $name: Show artist
+  - miniPlayerShowSeekBar: true
+    $name: Show seek bar
+  - miniPlayerShowSeekTimes: true
+    #! $showIf: {miniPlayerShowSeekBar: true}
+    $name: Show seek times
+  - miniPlayerShowControls: true
+    $name: Show playback controls
+  - miniPlayerShowShuffle: true
+    #! $showIf: {miniPlayerShowControls: true}
+    $name: Show shuffle button
+  - miniPlayerShowPrevious: true
+    #! $showIf: {miniPlayerShowControls: true}
+    $name: Show previous button
+  - miniPlayerShowPlayPause: true
+    #! $showIf: {miniPlayerShowControls: true}
+    $name: Show play/pause button
+  - miniPlayerShowNext: true
+    #! $showIf: {miniPlayerShowControls: true}
+    $name: Show next button
+  - miniPlayerShowRepeat: true
+    #! $showIf: {miniPlayerShowControls: true}
+    $name: Show repeat button
+  - miniPlayerControlOrder: "shuffle,prev,play,next,repeat"
+    #! $showIf: {miniPlayerShowControls: true, settingsView: full}
+    $name: Playback button order
+    $description: Comma-separated. Known buttons are shuffle, prev, play, next and repeat.
+  - miniPlayerButtonSize: 0
+    #! $showIf: {miniPlayerShowControls: true}
+    $name: Playback button size (px)
+    $description: 0 uses the layout's own size.
+  - miniPlayerButtonIconSize: 0
+    #! $showIf: {miniPlayerShowControls: true}
+    $name: Playback icon size (px)
+    $description: 0 uses the layout's own size.
+  - miniPlayerButtonSpacing: -1
+    #! $showIf: {miniPlayerShowControls: true, settingsView: full}
+    $name: Playback button spacing (px)
+    $description: -1 uses the layout's own spacing.
+  - miniPlayerButtonCornerRadius: -1
+    #! $showIf: {miniPlayerShowControls: true, settingsView: full}
+    $name: Playback button corner radius (px)
+    $description: -1 uses the layout's own radius.
+  - miniPlayerButtonColor: ""
+    #! $showIf: {miniPlayerShowControls: true, settingsView: full}
+    $name: Playback icon color (R G B or empty)
+    $description: Empty uses the media buttons color.
+  - miniPlayerButtonOpacity: 100
+    #! $showIf: {miniPlayerShowControls: true}
+    $name: Playback icon opacity (0-100)
+  - miniPlayerControlsAlign: auto
+    #! $showIf: {miniPlayerShowControls: true}
+    $name: Playback controls alignment
+    $options:
+    - auto: Auto
+    - left: Left
+    - center: Center
+    - right: Right
+  - miniPlayerArtSize: 0
+    #! $showIf: {miniPlayerShowCover: true}
+    $name: Cover size (px)
+    $description: 0 uses the layout's own cover size.
+  - miniPlayerArtStretch: uniform_to_fill
+    #! $showIf: {miniPlayerShowCover: true}
+    $name: Cover fit
+    $options:
+    - uniform_to_fill: Fill and crop
+    - uniform: Fit inside
+    - fill: Stretch to fill
+    - none: Original size
+  - miniPlayerArtCornerRadius: 0
+    #! $showIf: {miniPlayerShowCover: true}
+    $name: Cover corner radius (px)
+    $description: 0 uses the layout's own radius.
+  - miniPlayerArtBorder: true
+    #! $showIf: {miniPlayerShowCover: true}
+    $name: Show cover border
+  - miniPlayerArtBorderColor: ""
+    #! $showIf: {miniPlayerShowCover: true, settingsView: full}
+    $name: Cover border color (R G B or empty)
+    $description: Empty uses the theme edge.
+  - miniPlayerArtBorderOpacity: 30
+    #! $showIf: {miniPlayerShowCover: true}
+    $name: Cover border opacity (0-100)
+  - miniPlayerArtBorderThickness: 1
+    #! $showIf: {miniPlayerShowCover: true}
+    $name: Cover border thickness (px)
+  - miniPlayerArtOpacity: 100
+    #! $showIf: {miniPlayerShowCover: true}
+    $name: Cover opacity (0-100)
+  - miniPlayerArtSpin: false
+    #! $showIf: {miniPlayerShowCover: true}
+    $name: Spin cover art
+  - miniPlayerTextAlign: auto
+    #! $showIf: {miniPlayerShowTitle: true}
+    $name: Song text alignment
+    $options:
+    - auto: Auto
+    - left: Left
+    - center: Center
+    - right: Right
+  - miniPlayerTitleFontSize: 0
+    #! $showIf: {miniPlayerShowTitle: true}
+    $name: Title font size (px)
+    $description: 0 uses the layout's own size.
+  - miniPlayerArtistFontSize: 0
+    #! $showIf: {miniPlayerShowArtist: true}
+    $name: Artist font size (px)
+    $description: 0 uses the layout's own size.
+  - miniPlayerFontFamily: ""
+    #! $showIf: {settingsView: full}
+    $name: Custom font family
+    $description: Optional font family for the title and artist, like Bahnschrift or Consolas.
+  - miniPlayerTitleColor: ""
+    #! $showIf: {miniPlayerShowTitle: true, settingsView: full}
+    $name: Title color (R G B or empty)
+    $description: Empty uses the player's title color. Supports gradients with >.
+  - miniPlayerArtistColor: ""
+    #! $showIf: {miniPlayerShowArtist: true, settingsView: full}
+    $name: Artist color (R G B or empty)
+    $description: Empty uses the player's artist color. Supports gradients with >.
+  - miniPlayerTitleOpacity: 100
+    #! $showIf: {miniPlayerShowTitle: true}
+    $name: Title opacity (0-100)
+  - miniPlayerArtistOpacity: 65
+    #! $showIf: {miniPlayerShowArtist: true}
+    $name: Artist opacity (0-100)
+  - miniPlayerTitleWeight: auto
+    #! $showIf: {miniPlayerShowTitle: true, settingsView: full}
+    $name: Title weight
+    $options:
+    - auto: Auto
+    - regular: Regular
+    - semi_bold: Semi bold
+    - bold: Bold
+  - miniPlayerSeekOpacity: 100
+    #! $showIf: {miniPlayerShowSeekBar: true}
+    $name: Seek bar opacity (0-100)
   - miniPlayerSeekViz: false
     $name: Seek bar as visualizer
     $description: The mini player's seek bar is drawn as bars that move with the music. The played part is in full color; click or drag on it to seek.
@@ -2288,25 +2474,199 @@ Special thanks to our [testers community](https://discord.gg/vdSrFVMY6J). We wou
     $description: How round the mini player menu's corners are, in pixels (0 = square).
   - miniPlayerBackground: acrylic
     $name: Menu background
-    $description: Acrylic is the default see-through look. The album modes follow the song that's playing and use acrylic when there's no cover.
+    $description: The base layer under the whole card. Glass modes blur what's behind the popup; album modes follow the song and fall back to acrylic when there's no cover.
     $options:
     - acrylic: Acrylic
+    - glass: Glass
+    - acrylic_thin: Acrylic Thin
+    - frosted: Frosted glass
     - solid: Solid color
-    - album_gradient: Album colors gradient
+    - gradient: Color gradient
+    - album_art: Album cover
     - album_art_blur: Blurred album cover
+    - album_gradient: Album colors gradient
     - mica: Mica
     - mica_alt: Mica Alt
+    - none: Transparent
   - miniPlayerBackgroundColor: "242 242 242$36 36 36"
-    #! $showIf: {miniPlayerBackground: solid}
+    #! $showIf: {miniPlayerBackground: [solid, gradient]}
     $name: Menu background color (R G B)
-    $description: 'Light theme color, then the dark theme color after the $. -1 -1 -1 = system contrast color, -2 -2 -2 = album color.'
+    $description: 'Light theme color, then the dark theme color after the $. Use > inside a color for a gradient, e.g. 255 0 0>0 0 255. -1 -1 -1 = system contrast color, -2 -2 -2 = album color.'
+  - miniPlayerBackgroundColor2: "128 128 128"
+    #! $showIf: {miniPlayerBackground: gradient}
+    $name: Gradient end color (R G B)
+    $description: Used when the first color isn't already a gradient.
   - miniPlayerBackgroundOpacity: 100
-    #! $showIf: {miniPlayerBackground: [solid, album_gradient]}
+    #! $showIf: {miniPlayerBackground: [solid, gradient, album_art, album_art_blur, album_gradient]}
     $name: Menu background opacity (0-100)
+  - miniPlayerGradientAngle: 45
+    #! $showIf: {miniPlayerBackground: gradient}
+    $name: Gradient angle (degrees)
+  - miniPlayerGradientBalance: 50
+    #! $showIf: {miniPlayerBackground: gradient}
+    $name: Gradient balance (0-100)
+    $description: Where the middle of a three-color gradient sits, or how the two colors blend.
+  - miniPlayerGlassTint: "255 255 255$24 24 24"
+    #! $showIf: {miniPlayerBackground: [glass, acrylic_thin, frosted]}
+    $name: Glass tint color (R G B)
+    $description: Light theme color, then the dark theme color after the $.
+  - miniPlayerGlassTintOpacity: 35
+    #! $showIf: {miniPlayerBackground: [glass, acrylic_thin, frosted]}
+    $name: Glass tint opacity (0-100)
+  - miniPlayerGlassLuminosity: 45
+    #! $showIf: {miniPlayerBackground: [glass, acrylic_thin, frosted]}
+    $name: Glass frost strength (0-100)
+    $description: Higher values blur and lighten the backdrop more, like thicker acrylic.
+  - miniPlayerGlassEdge: true
+    #! $showIf: {miniPlayerBackground: [glass, acrylic_thin, frosted]}
+    $name: Glass edge highlight
+  - miniPlayerGlassEdgeColor: "255 255 255"
+    #! $showIf: {miniPlayerBackground: [glass, acrylic_thin, frosted]}
+    $name: Glass edge color (R G B)
+  - miniPlayerGlassEdgeOpacity: 60
+    #! $showIf: {miniPlayerBackground: [glass, acrylic_thin, frosted]}
+    $name: Glass edge opacity (0-100)
   - miniPlayerMaterialTransparency: 0
-    #! $showIf: {miniPlayerBackground: [acrylic, mica, mica_alt]}
+    #! $showIf: {miniPlayerBackground: [acrylic, glass, acrylic_thin, frosted, mica, mica_alt]}
     $name: Menu transparency (0-100)
-    $description: For Acrylic and Mica. 0 is Windows' own look, more shows more of what's behind.
+    $description: For Acrylic, Glass, Mica and the other see-through materials. 0 is Windows' own look, more shows more of what's behind.
+  - miniPlayerAlbumBlurRadius: 24
+    #! $showIf: {miniPlayerBackground: [album_art, album_art_blur]}
+    $name: Album backdrop blur (0-50)
+    $description: 0 keeps the cover sharp for Album cover; Album art blur always blurs at least a little.
+  - miniPlayerAlbumArtOpacity: 100
+    #! $showIf: {miniPlayerBackground: [album_art, album_art_blur]}
+    $name: Album backdrop opacity (0-100)
+  - miniPlayerDimColor: "0 0 0"
+    #! $showIf: {miniPlayerBackground: [album_art, album_art_blur, album_gradient]}
+    $name: Backdrop dim color (R G B)
+  - miniPlayerDimOpacity: 30
+    #! $showIf: {miniPlayerBackground: [album_art, album_art_blur, album_gradient]}
+    $name: Backdrop dim opacity (0-100)
+  - miniPlayerDimGradient: true
+    #! $showIf: {miniPlayerBackground: [album_art, album_art_blur, album_gradient]}
+    $name: Gradient backdrop dim
+    $description: Fades the dim color from transparent at the top to full strength at the bottom, so the art stays visible.
+  - miniPlayerAccentMode: auto
+    $name: Accent color source
+    $description: Colors the now-playing bar, the seek bar and the interactive highlights. Auto keeps each element's own color. Album modes read the cover art live; with no cover they use the accent color.
+    $options:
+    - auto: Auto (each element keeps its own color)
+    - album: Album color
+    - album_gradient: Album gradient
+    - custom: Custom color
+    - custom_gradient: Custom gradient
+    - liquid_glass: Liquid glass
+  - miniPlayerAccentColor: "-1 -1 -1"
+    #! $showIf: {miniPlayerAccentMode: [custom, liquid_glass]}
+    $name: Accent color (R G B)
+    $description: Used by Custom color, and as the tint of Liquid glass. -1 -1 -1 = Windows accent color, -2 -2 -2 = album color. light$dark halves allowed.
+  - miniPlayerAccentGradient: ""
+    #! $showIf: {miniPlayerAccentMode: custom_gradient}
+    $name: Accent gradient stops
+    $description: 'Comma-free form: color@offset>color@offset... e.g. 255 0 90@0>120 40 255@0.5>0 200 255@1. @offset is 0-1 and optional; without any, stops spread evenly.'
+  - miniPlayerAccentAngle: 0
+    #! $showIf: {miniPlayerAccentMode: [album_gradient, custom_gradient, liquid_glass]}
+    $name: Accent gradient angle (degrees)
+    $description: 0 runs left to right, 90 top to bottom.
+  - miniPlayerAccentOpacity: 100
+    #! $showIf: {miniPlayerAccentMode: [album, album_gradient, custom, custom_gradient, liquid_glass]}
+    $name: Accent opacity (0-100)
+  - miniPlayerDismissMode: auto
+    $name: Closing behavior
+    $description: When the expanded player closes. Auto follows "Keep mini player menu open".
+    $options:
+    - auto: Auto (follow "Keep mini player menu open")
+    - outside_click: Close on outside click
+    - mini_player_only: Mini player button only
+  - miniPlayerHideWhenNotPlaying: false
+    $name: Hide player when nothing is playing
+    $description: While paused or stopped, the taskbar player hides (a small icon stays in the tray overflow to reopen the mini player) and the expanded player won't open.
+  - miniPlayerGlyphShuffle: ""
+    #! $showIf: {settingsView: full}
+    $name: Shuffle button icon (hex)
+    $description: A glyph code point like E8A7, or the character itself. Empty keeps the icon style's own.
+  - miniPlayerGlyphPrev: ""
+    #! $showIf: {settingsView: full}
+    $name: Previous button icon (hex)
+  - miniPlayerGlyphPlay: ""
+    #! $showIf: {settingsView: full}
+    $name: Play button icon (hex)
+  - miniPlayerGlyphPause: ""
+    #! $showIf: {settingsView: full}
+    $name: Pause button icon (hex)
+  - miniPlayerGlyphNext: ""
+    #! $showIf: {settingsView: full}
+    $name: Next button icon (hex)
+  - miniPlayerGlyphRepeat: ""
+    #! $showIf: {settingsView: full}
+    $name: Repeat button icon (hex)
+    $description: Replaces all three repeat states (off, all, one).
+  - miniPlayerGlyphOpenApp: ""
+    #! $showIf: {settingsView: full}
+    $name: Open-app tray icon (hex)
+    $description: The icon tray's app button. E8A7 is the default; E720 is a microphone, E8F2 a chat bubble.
+  - miniPlayerGlyphLyrics: ""
+    #! $showIf: {settingsView: full}
+    $name: Lyrics tray icon (hex)
+    $description: E8BD is the default.
+  - miniPlayerGlyphVizApp: ""
+    #! $showIf: {settingsView: full}
+    $name: Visualizer-source tray icon, app mode (hex)
+    $description: E8D6 is the default.
+  - miniPlayerGlyphVizAll: ""
+    #! $showIf: {settingsView: full}
+    $name: Visualizer-source tray icon, all audio (hex)
+    $description: E767 is the default.
+  - miniPlayerGlyphSettings: ""
+    #! $showIf: {settingsView: full}
+    $name: Settings tray icon (hex)
+    $description: E713 is the default.
+  - miniPlayerIconImgShuffle: ""
+    #! $showIf: {settingsView: full}
+    $name: Shuffle button image icon
+    $description: File name (without extension) of an icon from the Icon library. Empty keeps the glyph.
+  - miniPlayerIconImgPrev: ""
+    #! $showIf: {settingsView: full}
+    $name: Previous button image icon
+  - miniPlayerIconImgPlay: ""
+    #! $showIf: {settingsView: full}
+    $name: Play button image icon
+  - miniPlayerIconImgPause: ""
+    #! $showIf: {settingsView: full}
+    $name: Pause button image icon
+  - miniPlayerIconImgNext: ""
+    #! $showIf: {settingsView: full}
+    $name: Next button image icon
+  - miniPlayerIconImgRepeat: ""
+    #! $showIf: {settingsView: full}
+    $name: Repeat button image icon
+    $description: Used for all three repeat states.
+  - miniPlayerIconImgOpenApp: ""
+    #! $showIf: {settingsView: full}
+    $name: Open-app tray image icon
+  - miniPlayerIconImgLyrics: ""
+    #! $showIf: {settingsView: full}
+    $name: Lyrics tray image icon
+  - miniPlayerIconImgVizApp: ""
+    #! $showIf: {settingsView: full}
+    $name: Visualizer-source tray image icon, app mode
+  - miniPlayerIconImgVizAll: ""
+    #! $showIf: {settingsView: full}
+    $name: Visualizer-source tray image icon, all audio
+  - miniPlayerIconImgSettings: ""
+    #! $showIf: {settingsView: full}
+    $name: Settings tray image icon
+  - miniPlayerIconImgTint: ""
+    #! $showIf: {settingsView: full}
+    $name: Uploaded icons tint color
+    $description: '"R G B" recolors every uploaded icon (they show as silhouettes). Empty keeps their own colors.'
+  - miniPlayerIconImgScale: 100
+    #! $showIf: {settingsView: full}
+    $name: Uploaded icons size (25-400%)
+  - miniPlayerIconImgOpacity: 100
+    #! $showIf: {settingsView: full}
+    $name: Uploaded icons opacity (0-100)
   #! $hideIf: {settingsView: window}
   $name: Mini Player Menu Settings
 
@@ -2374,6 +2734,7 @@ Special thanks to our [testers community](https://discord.gg/vdSrFVMY6J). We wou
 #include <windows.h>
 #include <shellapi.h>
 #include <shlobj.h>
+#include <knownfolders.h>
 #include <shlwapi.h>
 #include <shobjidl.h>
 #include <commoncontrols.h>
@@ -2398,6 +2759,7 @@ Special thanks to our [testers community](https://discord.gg/vdSrFVMY6J). We wou
 #include <gdiplus.h>
 
 #include <atomic>
+#include <filesystem>
 #include <functional>
 #include <memory>
 #include <utility>
@@ -2410,6 +2772,7 @@ Special thanks to our [testers community](https://discord.gg/vdSrFVMY6J). We wou
 #include <thread>
 #include <cmath>
 #include <chrono>
+#include <fstream>
 #include <powrprof.h>
 
 using namespace winrt::Windows::UI::Xaml;
@@ -2740,7 +3103,7 @@ namespace UI {
     static void SeekMiniPlayer(double ratio);
     static void SeekBySeconds(int seconds);
     static void ShowMediaContextMenu(FrameworkElement const& target);
-    static void ShowMiniPlayerFlyout(FrameworkElement const& target);  // mini player popup (Salyts 1.6.0)
+    static void ShowMiniPlayerFlyout(FrameworkElement const& target, bool trayInvoke = false);  // mini player popup (Salyts 1.6.0)
     static void CloseMiniPlayerBeforeRebuild();
     static void ReopenMiniPlayer();
     static void RefreshPlayerContents();
@@ -3224,14 +3587,20 @@ static constexpr SettingChoice<ContextMenuToggleStyle> CONTEXT_MENU_TOGGLE_STYLE
 
 // Which taskbar(s) "Hide the native Widgets button" applies to.
 // What fills the mini player menu (GitHub #48).
-enum class MiniPlayerBackground { Acrylic, Solid, AlbumGradient, AlbumArtBlur, Mica, MicaAlt };
+enum class MiniPlayerBackground { Acrylic, Glass, AcrylicThin, Frosted, Solid, Gradient, AlbumArt, AlbumArtBlur, AlbumGradient, Mica, MicaAlt, None };
 static constexpr SettingChoice<MiniPlayerBackground> MINI_PLAYER_BACKGROUNDS[] = {
-    {L"acrylic",        MiniPlayerBackground::Acrylic},
-    {L"solid",          MiniPlayerBackground::Solid},
-    {L"album_gradient", MiniPlayerBackground::AlbumGradient},
-    {L"album_art_blur", MiniPlayerBackground::AlbumArtBlur},
-    {L"mica",           MiniPlayerBackground::Mica},
-    {L"mica_alt",       MiniPlayerBackground::MicaAlt},
+    {L"acrylic",         MiniPlayerBackground::Acrylic},
+    {L"glass",           MiniPlayerBackground::Glass},
+    {L"acrylic_thin",    MiniPlayerBackground::AcrylicThin},
+    {L"frosted",         MiniPlayerBackground::Frosted},
+    {L"solid",           MiniPlayerBackground::Solid},
+    {L"gradient",        MiniPlayerBackground::Gradient},
+    {L"album_art",       MiniPlayerBackground::AlbumArt},
+    {L"album_art_blur",  MiniPlayerBackground::AlbumArtBlur},
+    {L"album_gradient",  MiniPlayerBackground::AlbumGradient},
+    {L"mica",            MiniPlayerBackground::Mica},
+    {L"mica_alt",        MiniPlayerBackground::MicaAlt},
+    {L"none",            MiniPlayerBackground::None},
 };
 
 enum class WidgetsHideScope { Both, Monitor1, Monitor2 };
@@ -3392,6 +3761,126 @@ struct ModSettings {
     MenuVerticalPlacement miniPlayerVerticalPlacement = MenuVerticalPlacement::Bottom;
     int          miniPlayerVerticalDistanceFromScreenEdge = 0;
     MenuAnimation miniPlayerAnimation = MenuAnimation::Auto;
+
+    // Expanded player (mini player popup) customization.
+    int          miniPlayerHeight       = 0;       // 0 = fit the content
+    int          miniPlayerPadding      = 16;
+    int          miniPlayerPaddingBottom = 0;
+    int          miniPlayerSpacing      = 0;
+    std::wstring miniPlayerContentAlign = L"auto"; // auto | left | center | right
+    std::wstring miniPlayerContentVAlign = L"top"; // top | center | bottom
+    int          miniPlayerOuterMargin  = 13;
+    int          miniPlayerBorderThickness = 1;
+    std::wstring miniPlayerBorderColor  = L"";     // empty = theme edge
+    int          miniPlayerBorderOpacity = 30;
+    int          miniPlayerHoverScale   = 100;
+    std::wstring miniPlayerPartOrder    = L"art,title,artist,seek,controls,visualizer,sessions,lyrics";
+
+    std::wstring miniPlayerBackgroundColor2 = L"128 128 128";
+    int          miniPlayerGradientAngle  = 45;
+    int          miniPlayerGradientBalance = 50;
+    std::wstring miniPlayerGlassTint      = L"255 255 255$24 24 24";
+    int          miniPlayerGlassTintOpacity = 35;
+    int          miniPlayerGlassLuminosity = 45;
+    bool         miniPlayerGlassEdge      = true;
+    std::wstring miniPlayerGlassEdgeColor = L"255 255 255";
+    int          miniPlayerGlassEdgeOpacity = 60;
+    int          miniPlayerAlbumBlurRadius = 24;
+    int          miniPlayerAlbumArtOpacity = 100;
+    std::wstring miniPlayerDimColor       = L"0 0 0";
+    int          miniPlayerDimOpacity     = 30;
+    bool         miniPlayerDimGradient    = true;
+
+    bool         miniPlayerShowCover     = true;
+    int          miniPlayerArtSize       = 0;      // 0 = the layout's own size
+    std::wstring miniPlayerArtStretch    = L"uniform_to_fill";
+    int          miniPlayerArtCornerRadius = 0;    // 0 = the layout's own radius
+    bool         miniPlayerArtBorder     = true;
+    std::wstring miniPlayerArtBorderColor = L"";   // empty = theme edge
+    int          miniPlayerArtBorderOpacity = 30;
+    int          miniPlayerArtBorderThickness = 1;
+    int          miniPlayerArtOpacity    = 100;
+    bool         miniPlayerArtSpin       = false;
+
+    bool         miniPlayerShowTitle     = true;
+    bool         miniPlayerShowArtist    = true;
+    std::wstring miniPlayerTextAlign     = L"auto"; // auto | left | center | right
+    int          miniPlayerTitleFontSize = 0;       // 0 = the layout's own size
+    int          miniPlayerArtistFontSize = 0;
+    std::wstring miniPlayerFontFamily    = L"";
+    std::wstring miniPlayerTitleColor    = L"";     // empty = the player's text color
+    std::wstring miniPlayerArtistColor   = L"";
+    int          miniPlayerTitleOpacity  = 100;
+    int          miniPlayerArtistOpacity = 65;
+    std::wstring miniPlayerTitleWeight   = L"auto"; // auto | regular | semi_bold | bold
+
+    bool         miniPlayerShowSeekBar   = true;
+    bool         miniPlayerShowSeekTimes = true;
+    int          miniPlayerSeekOpacity   = 100;
+
+    bool         miniPlayerShowControls  = true;
+    bool         miniPlayerShowShuffle   = true;
+    bool         miniPlayerShowPrevious  = true;
+    bool         miniPlayerShowPlayPause = true;
+    bool         miniPlayerShowNext      = true;
+    bool         miniPlayerShowRepeat    = true;
+    std::wstring miniPlayerControlOrder  = L"shuffle,prev,play,next,repeat";
+    int          miniPlayerButtonSize    = 0;      // 0 = the layout's own size
+    int          miniPlayerButtonIconSize = 0;     // 0 = the layout's own size
+    int          miniPlayerButtonSpacing = -1;     // -1 = the layout's own spacing
+    int          miniPlayerButtonCornerRadius = -1;
+    std::wstring miniPlayerButtonColor   = L"";    // empty = media button color
+    int          miniPlayerButtonOpacity = 100;
+    std::wstring miniPlayerControlsAlign = L"auto"; // auto | left | center | right
+
+    // Expanded player accent: colors the now-playing bar, the seek bar and
+    // the interactive highlights. "auto" keeps each element's own color.
+    std::wstring miniPlayerAccentMode    = L"auto";  // auto | album | album_gradient | custom | custom_gradient | liquid_glass
+    std::wstring miniPlayerAccentColor   = L"-1 -1 -1"; // custom and liquid glass tint
+    std::wstring miniPlayerAccentGradient = L"";     // custom_gradient: "color@offset>color@offset..."
+    int          miniPlayerAccentAngle   = 0;       // degrees, gradient direction (0 = left to right)
+    int          miniPlayerAccentOpacity = 100;
+    // How the popup closes: auto follows keepMiniPlayerOpen, outside_click
+    // closes on a click anywhere else, mini_player_only ignores those clicks.
+    std::wstring miniPlayerDismissMode   = L"auto";  // auto | outside_click | mini_player_only
+    bool         miniPlayerHideWhenNotPlaying = false;
+
+    // Per-button glyph overrides for the expanded player: a 4+ digit hex
+    // code point ("E8A7") or the character itself; empty keeps the icon
+    // style's own glyph.
+    std::wstring miniPlayerGlyphShuffle  = L"";
+    std::wstring miniPlayerGlyphPrev     = L"";
+    std::wstring miniPlayerGlyphPlay     = L"";
+    std::wstring miniPlayerGlyphPause    = L"";
+    std::wstring miniPlayerGlyphNext     = L"";
+    std::wstring miniPlayerGlyphRepeat   = L"";
+    std::wstring miniPlayerGlyphOpenApp  = L"";
+    std::wstring miniPlayerGlyphLyrics   = L"";
+    std::wstring miniPlayerGlyphVizApp   = L"";
+    std::wstring miniPlayerGlyphVizAll   = L"";
+    std::wstring miniPlayerGlyphSettings = L"";
+
+    // Custom image icons: a file stem from the icon library folder
+    // (%LOCALAPPDATA%\FluentMedia\Icons); empty keeps the glyph. Play and
+    // pause are separate so each state can have its own picture; repeat
+    // uses one for all three states.
+    std::wstring miniPlayerIconImgShuffle  = L"";
+    std::wstring miniPlayerIconImgPrev     = L"";
+    std::wstring miniPlayerIconImgPlay     = L"";
+    std::wstring miniPlayerIconImgPause    = L"";
+    std::wstring miniPlayerIconImgNext     = L"";
+    std::wstring miniPlayerIconImgRepeat   = L"";
+    std::wstring miniPlayerIconImgOpenApp  = L"";
+    std::wstring miniPlayerIconImgLyrics   = L"";
+    std::wstring miniPlayerIconImgVizApp   = L"";
+    std::wstring miniPlayerIconImgVizAll   = L"";
+    std::wstring miniPlayerIconImgSettings = L"";
+    // How uploaded icons look: a "R G B" tint (empty keeps their colors), a
+    // percent of the glyph's size, and an opacity percent.
+    std::wstring miniPlayerIconImgTint     = L"";
+    int          miniPlayerIconImgScale    = 100;
+    int          miniPlayerIconImgOpacity  = 100;
+
     bool         showMediaButtons     = true;
     int          buttonsOrder         = 3;
     bool         buttonsDetached          = false;
@@ -4171,6 +4660,102 @@ static constexpr SettingSpec SETTINGS[] = {
     SStr(L"PlayerMenuSettings.miniPlayerSeekBarTrackColor", L"-2 -2 -2", &ModSettings::miniPlayerSeekBarTrackColor),
     SInt(L"PlayerMenuSettings.miniPlayerSeekBarTrackOpacity", 0, 100, &ModSettings::miniPlayerSeekBarTrackOpacity),
     SStr(L"PlayerMenuSettings.miniPlayerIconStyle", L"fluent_filled"),
+    SInt(L"PlayerMenuSettings.miniPlayerHeight", 0, 800, &ModSettings::miniPlayerHeight),
+    SInt(L"PlayerMenuSettings.miniPlayerPadding", 0, 80, &ModSettings::miniPlayerPadding),
+    SInt(L"PlayerMenuSettings.miniPlayerPaddingBottom", 0, 80, &ModSettings::miniPlayerPaddingBottom),
+    SInt(L"PlayerMenuSettings.miniPlayerSpacing", 0, 40, &ModSettings::miniPlayerSpacing),
+    SStr(L"PlayerMenuSettings.miniPlayerContentAlign", L"auto", &ModSettings::miniPlayerContentAlign),
+    SStr(L"PlayerMenuSettings.miniPlayerContentVAlign", L"top", &ModSettings::miniPlayerContentVAlign),
+    SInt(L"PlayerMenuSettings.miniPlayerOuterMargin", 0, 60, &ModSettings::miniPlayerOuterMargin),
+    SInt(L"PlayerMenuSettings.miniPlayerBorderThickness", 0, 8, &ModSettings::miniPlayerBorderThickness),
+    SStrRaw(L"PlayerMenuSettings.miniPlayerBorderColor", &ModSettings::miniPlayerBorderColor),
+    SInt(L"PlayerMenuSettings.miniPlayerBorderOpacity", 0, 100, &ModSettings::miniPlayerBorderOpacity),
+    SInt(L"PlayerMenuSettings.miniPlayerHoverScale", 100, 115, &ModSettings::miniPlayerHoverScale),
+    SStr(L"PlayerMenuSettings.miniPlayerPartOrder", L"art,title,artist,seek,controls,visualizer,sessions,lyrics", &ModSettings::miniPlayerPartOrder),
+    SStr(L"PlayerMenuSettings.miniPlayerBackgroundColor2", L"128 128 128", &ModSettings::miniPlayerBackgroundColor2),
+    SInt(L"PlayerMenuSettings.miniPlayerGradientAngle", 0, 360, &ModSettings::miniPlayerGradientAngle),
+    SInt(L"PlayerMenuSettings.miniPlayerGradientBalance", 0, 100, &ModSettings::miniPlayerGradientBalance),
+    SStr(L"PlayerMenuSettings.miniPlayerGlassTint", L"255 255 255$24 24 24", &ModSettings::miniPlayerGlassTint),
+    SInt(L"PlayerMenuSettings.miniPlayerGlassTintOpacity", 0, 100, &ModSettings::miniPlayerGlassTintOpacity),
+    SInt(L"PlayerMenuSettings.miniPlayerGlassLuminosity", 0, 100, &ModSettings::miniPlayerGlassLuminosity),
+    SBool(L"PlayerMenuSettings.miniPlayerGlassEdge", &ModSettings::miniPlayerGlassEdge),
+    SStr(L"PlayerMenuSettings.miniPlayerGlassEdgeColor", L"255 255 255", &ModSettings::miniPlayerGlassEdgeColor),
+    SInt(L"PlayerMenuSettings.miniPlayerGlassEdgeOpacity", 0, 100, &ModSettings::miniPlayerGlassEdgeOpacity),
+    SInt(L"PlayerMenuSettings.miniPlayerAlbumBlurRadius", 0, 50, &ModSettings::miniPlayerAlbumBlurRadius),
+    SInt(L"PlayerMenuSettings.miniPlayerAlbumArtOpacity", 0, 100, &ModSettings::miniPlayerAlbumArtOpacity),
+    SStr(L"PlayerMenuSettings.miniPlayerDimColor", L"0 0 0", &ModSettings::miniPlayerDimColor),
+    SInt(L"PlayerMenuSettings.miniPlayerDimOpacity", 0, 100, &ModSettings::miniPlayerDimOpacity),
+    SBool(L"PlayerMenuSettings.miniPlayerDimGradient", &ModSettings::miniPlayerDimGradient),
+    SBool(L"PlayerMenuSettings.miniPlayerShowCover", &ModSettings::miniPlayerShowCover),
+    SInt(L"PlayerMenuSettings.miniPlayerArtSize", 0, 600, &ModSettings::miniPlayerArtSize),
+    SStr(L"PlayerMenuSettings.miniPlayerArtStretch", L"uniform_to_fill", &ModSettings::miniPlayerArtStretch),
+    SInt(L"PlayerMenuSettings.miniPlayerArtCornerRadius", 0, 120, &ModSettings::miniPlayerArtCornerRadius),
+    SBool(L"PlayerMenuSettings.miniPlayerArtBorder", &ModSettings::miniPlayerArtBorder),
+    SStrRaw(L"PlayerMenuSettings.miniPlayerArtBorderColor", &ModSettings::miniPlayerArtBorderColor),
+    SInt(L"PlayerMenuSettings.miniPlayerArtBorderOpacity", 0, 100, &ModSettings::miniPlayerArtBorderOpacity),
+    SInt(L"PlayerMenuSettings.miniPlayerArtBorderThickness", 0, 4, &ModSettings::miniPlayerArtBorderThickness),
+    SInt(L"PlayerMenuSettings.miniPlayerArtOpacity", 0, 100, &ModSettings::miniPlayerArtOpacity),
+    SBool(L"PlayerMenuSettings.miniPlayerArtSpin", &ModSettings::miniPlayerArtSpin),
+    SBool(L"PlayerMenuSettings.miniPlayerShowTitle", &ModSettings::miniPlayerShowTitle),
+    SBool(L"PlayerMenuSettings.miniPlayerShowArtist", &ModSettings::miniPlayerShowArtist),
+    SStr(L"PlayerMenuSettings.miniPlayerTextAlign", L"auto", &ModSettings::miniPlayerTextAlign),
+    SInt(L"PlayerMenuSettings.miniPlayerTitleFontSize", 0, 48, &ModSettings::miniPlayerTitleFontSize),
+    SInt(L"PlayerMenuSettings.miniPlayerArtistFontSize", 0, 40, &ModSettings::miniPlayerArtistFontSize),
+    SStrRaw(L"PlayerMenuSettings.miniPlayerFontFamily", &ModSettings::miniPlayerFontFamily),
+    SStrRaw(L"PlayerMenuSettings.miniPlayerTitleColor", &ModSettings::miniPlayerTitleColor),
+    SStrRaw(L"PlayerMenuSettings.miniPlayerArtistColor", &ModSettings::miniPlayerArtistColor),
+    SInt(L"PlayerMenuSettings.miniPlayerTitleOpacity", 0, 100, &ModSettings::miniPlayerTitleOpacity),
+    SInt(L"PlayerMenuSettings.miniPlayerArtistOpacity", 0, 100, &ModSettings::miniPlayerArtistOpacity),
+    SStr(L"PlayerMenuSettings.miniPlayerTitleWeight", L"auto", &ModSettings::miniPlayerTitleWeight),
+    SBool(L"PlayerMenuSettings.miniPlayerShowSeekBar", &ModSettings::miniPlayerShowSeekBar),
+    SBool(L"PlayerMenuSettings.miniPlayerShowSeekTimes", &ModSettings::miniPlayerShowSeekTimes),
+    SInt(L"PlayerMenuSettings.miniPlayerSeekOpacity", 0, 100, &ModSettings::miniPlayerSeekOpacity),
+    SBool(L"PlayerMenuSettings.miniPlayerShowControls", &ModSettings::miniPlayerShowControls),
+    SBool(L"PlayerMenuSettings.miniPlayerShowShuffle", &ModSettings::miniPlayerShowShuffle),
+    SBool(L"PlayerMenuSettings.miniPlayerShowPrevious", &ModSettings::miniPlayerShowPrevious),
+    SBool(L"PlayerMenuSettings.miniPlayerShowPlayPause", &ModSettings::miniPlayerShowPlayPause),
+    SBool(L"PlayerMenuSettings.miniPlayerShowNext", &ModSettings::miniPlayerShowNext),
+    SBool(L"PlayerMenuSettings.miniPlayerShowRepeat", &ModSettings::miniPlayerShowRepeat),
+    SStr(L"PlayerMenuSettings.miniPlayerControlOrder", L"shuffle,prev,play,next,repeat", &ModSettings::miniPlayerControlOrder),
+    SInt(L"PlayerMenuSettings.miniPlayerButtonSize", 0, 72, &ModSettings::miniPlayerButtonSize),
+    SInt(L"PlayerMenuSettings.miniPlayerButtonIconSize", 0, 32, &ModSettings::miniPlayerButtonIconSize),
+    SInt(L"PlayerMenuSettings.miniPlayerButtonSpacing", -1, 24, &ModSettings::miniPlayerButtonSpacing),
+    SInt(L"PlayerMenuSettings.miniPlayerButtonCornerRadius", -1, 24, &ModSettings::miniPlayerButtonCornerRadius),
+    SStrRaw(L"PlayerMenuSettings.miniPlayerButtonColor", &ModSettings::miniPlayerButtonColor),
+    SInt(L"PlayerMenuSettings.miniPlayerButtonOpacity", 0, 100, &ModSettings::miniPlayerButtonOpacity),
+    SStr(L"PlayerMenuSettings.miniPlayerControlsAlign", L"auto", &ModSettings::miniPlayerControlsAlign),
+    SStr(L"PlayerMenuSettings.miniPlayerAccentMode", L"auto", &ModSettings::miniPlayerAccentMode),
+    SStr(L"PlayerMenuSettings.miniPlayerAccentColor", L"-1 -1 -1", &ModSettings::miniPlayerAccentColor),
+    SStrRaw(L"PlayerMenuSettings.miniPlayerAccentGradient", &ModSettings::miniPlayerAccentGradient),
+    SInt(L"PlayerMenuSettings.miniPlayerAccentAngle", 0, 360, &ModSettings::miniPlayerAccentAngle),
+    SInt(L"PlayerMenuSettings.miniPlayerAccentOpacity", 0, 100, &ModSettings::miniPlayerAccentOpacity),
+    SStr(L"PlayerMenuSettings.miniPlayerDismissMode", L"auto", &ModSettings::miniPlayerDismissMode),
+    SBool(L"PlayerMenuSettings.miniPlayerHideWhenNotPlaying", &ModSettings::miniPlayerHideWhenNotPlaying),
+    SStrRaw(L"PlayerMenuSettings.miniPlayerGlyphShuffle", &ModSettings::miniPlayerGlyphShuffle),
+    SStrRaw(L"PlayerMenuSettings.miniPlayerGlyphPrev", &ModSettings::miniPlayerGlyphPrev),
+    SStrRaw(L"PlayerMenuSettings.miniPlayerGlyphPlay", &ModSettings::miniPlayerGlyphPlay),
+    SStrRaw(L"PlayerMenuSettings.miniPlayerGlyphPause", &ModSettings::miniPlayerGlyphPause),
+    SStrRaw(L"PlayerMenuSettings.miniPlayerGlyphNext", &ModSettings::miniPlayerGlyphNext),
+    SStrRaw(L"PlayerMenuSettings.miniPlayerGlyphRepeat", &ModSettings::miniPlayerGlyphRepeat),
+    SStrRaw(L"PlayerMenuSettings.miniPlayerGlyphOpenApp", &ModSettings::miniPlayerGlyphOpenApp),
+    SStrRaw(L"PlayerMenuSettings.miniPlayerGlyphLyrics", &ModSettings::miniPlayerGlyphLyrics),
+    SStrRaw(L"PlayerMenuSettings.miniPlayerGlyphVizApp", &ModSettings::miniPlayerGlyphVizApp),
+    SStrRaw(L"PlayerMenuSettings.miniPlayerGlyphVizAll", &ModSettings::miniPlayerGlyphVizAll),
+    SStrRaw(L"PlayerMenuSettings.miniPlayerGlyphSettings", &ModSettings::miniPlayerGlyphSettings),
+    SStrRaw(L"PlayerMenuSettings.miniPlayerIconImgShuffle", &ModSettings::miniPlayerIconImgShuffle),
+    SStrRaw(L"PlayerMenuSettings.miniPlayerIconImgPrev", &ModSettings::miniPlayerIconImgPrev),
+    SStrRaw(L"PlayerMenuSettings.miniPlayerIconImgPlay", &ModSettings::miniPlayerIconImgPlay),
+    SStrRaw(L"PlayerMenuSettings.miniPlayerIconImgPause", &ModSettings::miniPlayerIconImgPause),
+    SStrRaw(L"PlayerMenuSettings.miniPlayerIconImgNext", &ModSettings::miniPlayerIconImgNext),
+    SStrRaw(L"PlayerMenuSettings.miniPlayerIconImgRepeat", &ModSettings::miniPlayerIconImgRepeat),
+    SStrRaw(L"PlayerMenuSettings.miniPlayerIconImgOpenApp", &ModSettings::miniPlayerIconImgOpenApp),
+    SStrRaw(L"PlayerMenuSettings.miniPlayerIconImgLyrics", &ModSettings::miniPlayerIconImgLyrics),
+    SStrRaw(L"PlayerMenuSettings.miniPlayerIconImgVizApp", &ModSettings::miniPlayerIconImgVizApp),
+    SStrRaw(L"PlayerMenuSettings.miniPlayerIconImgVizAll", &ModSettings::miniPlayerIconImgVizAll),
+    SStrRaw(L"PlayerMenuSettings.miniPlayerIconImgSettings", &ModSettings::miniPlayerIconImgSettings),
+    SStrRaw(L"PlayerMenuSettings.miniPlayerIconImgTint", &ModSettings::miniPlayerIconImgTint),
+    SInt(L"PlayerMenuSettings.miniPlayerIconImgScale", 25, 400, &ModSettings::miniPlayerIconImgScale),
+    SInt(L"PlayerMenuSettings.miniPlayerIconImgOpacity", 0, 100, &ModSettings::miniPlayerIconImgOpacity),
     SStr(L"SettingsWindowSettings.settingsLanguage", L"auto", &ModSettings::settingsLanguage),
     SStr(L"SettingsWindowSettings.accentColor", L"57 193 253"),
     SBool(L"SettingsWindowSettings.animations", &ModSettings::settingsAnimations),
@@ -4858,6 +5443,9 @@ static auto AwaitOrCancel(Async const& op) {
 // Mini player popup (Player Menu) state — declared early because DispatchMediaUpdate,
 // RemovePlayerGrid and UpdateVisibility reference it (Salyts 1.6.0).
 static std::atomic<bool> g_miniPlayerFlyoutOpen{false};
+// Set when a PlayerMenuSettings.* override changes so an open flyout can be
+// rebuilt (not just refreshed) to show layout/structure edits live.
+static std::atomic<bool> g_miniPlayerSettingsChanged{false};
 [[clang::no_destroy]] static winrt::Windows::UI::Xaml::Controls::Flyout g_miniPlayerFlyout{nullptr};
 [[clang::no_destroy]] static winrt::weak_ref<winrt::Windows::UI::Xaml::FrameworkElement> g_miniPlayerOpenedFrom;
 static int    g_miniPlayerAnimAxis = 0;
@@ -4865,6 +5453,9 @@ static double g_miniPlayerAnimSign = 1.0;
 static std::atomic<bool> g_miniPlayerClosingAnimInProgress{false};
 static std::atomic<bool> g_miniPlayerClosingAnimStarted{false};
 static std::atomic<bool> g_miniPlayerExplicitCloseRequested{false};
+// The current opening came from the idle tray icon: it stays open while
+// nothing plays instead of auto-closing (Salyts 1.6.0).
+static std::atomic<bool> g_miniPlayerTrayInvoke{false};
 // Seek bar (Salyts 1.6.1).
 static std::atomic<bool> g_miniPlayerSeekDragging{false};
 
@@ -5111,6 +5702,9 @@ struct BlurBgCache {
         radius = -1;
     }
 } g_blurBgCache;
+// The expanded player's own blurred-cover cache: its blur radius is
+// independent of the taskbar player's.
+BlurBgCache g_miniBlurBgCache;
 
 // Covers above this aren't loaded. 4 MB dropped AIMP's high-res art (GitHub #81).
 static constexpr UINT64 MAX_THUMBNAIL_BYTES = 24ull * 1024 * 1024;
@@ -7458,25 +8052,22 @@ static void ApplyBoxBlurBGRA(std::vector<BYTE>& pixels, int w, int h, int radius
     }
 }
 
-static bool UpdateAlbumBlurBgCache(const std::vector<BYTE>& thumbBytes,
-                                    int panelW, int panelH)
+static bool UpdateAlbumBlurBgCacheWith(const std::vector<BYTE>& thumbBytes,
+                                       int blurRadius, BlurBgCache& cache)
 {
-    // Unused: the cover keeps its aspect ratio and UniformToFill fills the panel.
-    (void)panelW; (void)panelH;
+    blurRadius = std::clamp(blurRadius, 0, 50);
     if (thumbBytes.empty()) {
-        g_blurBgCache.Invalidate(); return false;
+        cache.Invalidate(); return false;
     }
     size_t artHash = 0;
     for (size_t i = 0; i < thumbBytes.size(); i += 512)
         artHash = artHash * 31 + thumbBytes[i];
 
-    int blurRadius = std::clamp(g_settings.blurRadius, 0, 50);
-
     // The output is now panel-independent (cover aspect), so the key is just the
     // art + radius. Changing the Blur radius re-renders; resizing the player does
     // not (UniformToFill adapts).
-    if (g_blurBgCache.artHash == artHash && g_blurBgCache.radius == blurRadius &&
-        !g_blurBgCache.blurredPixels.empty())
+    if (cache.artHash == artHash && cache.radius == blurRadius &&
+        !cache.blurredPixels.empty())
         return true;
 
     std::vector<BYTE> srcPixels; int srcW = 0, srcH = 0;
@@ -7509,12 +8100,20 @@ static bool UpdateAlbumBlurBgCache(const std::vector<BYTE>& thumbBytes,
     // No wash of its own: "Blur overlay" darkens or lightens it, only when set.
 
     int targetW = outW, targetH = outH;
-    g_blurBgCache.blurredPixels = std::move(blurred);
-    g_blurBgCache.width   = targetW;
-    g_blurBgCache.height  = targetH;
-    g_blurBgCache.artHash = artHash;
-    g_blurBgCache.radius  = blurRadius;
+    cache.blurredPixels = std::move(blurred);
+    cache.width   = targetW;
+    cache.height  = targetH;
+    cache.artHash = artHash;
+    cache.radius  = blurRadius;
     return true;
+}
+
+static bool UpdateAlbumBlurBgCache(const std::vector<BYTE>& thumbBytes,
+                                    int panelW, int panelH)
+{
+    // Unused: the cover keeps its aspect ratio and UniformToFill fills the panel.
+    (void)panelW; (void)panelH;
+    return UpdateAlbumBlurBgCacheWith(thumbBytes, g_settings.blurRadius, g_blurBgCache);
 }
 
 static AlbumPalette ExtractAlbumPalette(const std::vector<BYTE>& thumbBytes) {
@@ -7962,6 +8561,588 @@ static IconStyle MiniPlayerIconStyle() {
     if (g_settings.miniPlayerIconStyle == IconStyle::AsMediaButtons)
         return g_settings.iconStyle;
     return g_settings.miniPlayerIconStyle;
+}
+
+// ---- Expanded player accent ----
+// "Accent" recolors the now-playing bar, the seek bar and the interactive
+// highlights of the mini player. "auto" keeps each element's own color; the
+// other modes resolve to gradient stops (one for a flat color).
+
+struct MiniAccentStop { double offset; winrt::Windows::UI::Color color; };
+
+static bool MiniPlayerAccentActive() {
+    const std::wstring& m = g_settings.miniPlayerAccentMode;
+    return m == L"album" || m == L"album_gradient" || m == L"custom" ||
+           m == L"custom_gradient" || m == L"liquid_glass";
+}
+
+// What the accent falls back to with no cover (album modes) or a broken spec.
+static winrt::Windows::UI::Color MiniAccentFallback() {
+    try { return AccentColorValue(); } catch (...) { LOG_IGNORED_EXCEPTION(); }
+    return { 255, 0, 120, 212 };
+}
+
+static winrt::Windows::UI::Color MiniAccentMix(winrt::Windows::UI::Color a,
+                                               winrt::Windows::UI::Color b, double t) {
+    auto lerp = [t](BYTE x, BYTE y) { return (BYTE)std::lround(x + (y - x) * t); };
+    return { (BYTE)std::lround(a.A + (b.A - a.A) * t), lerp(a.R, b.R), lerp(a.G, b.G), lerp(a.B, b.B) };
+}
+
+// The accent as gradient stops, sorted by offset, alpha already scaled by
+// "Accent opacity". Empty when the mode is auto.
+static std::vector<MiniAccentStop> MiniPlayerAccentStops() {
+    std::vector<MiniAccentStop> out;
+    const std::wstring& mode = g_settings.miniPlayerAccentMode;
+    const double opacity = std::clamp(g_settings.miniPlayerAccentOpacity, 0, 100) / 100.0;
+    auto scale = [opacity](winrt::Windows::UI::Color c) {
+        c.A = (BYTE)std::lround(c.A * opacity);
+        return c;
+    };
+
+    if (mode == L"album" || mode == L"album_gradient") {
+        if (g_cachedPaletteHash == 0) {
+            const auto fb = MiniAccentFallback();
+            out.push_back({ 0.0, scale(fb) });
+            if (mode == L"album_gradient") out.push_back({ 1.0, scale(MiniAccentMix(fb, { 255, 255, 255, 255 }, 0.35)) });
+            return out;
+        }
+        const auto& p = g_cachedAlbumPalette;
+        if (mode == L"album") {
+            out.push_back({ 0.0, scale(p.primary) });
+        } else {
+            // Several cover colors, left edge to right edge through the middle.
+            out = {
+                { 0.00, scale(p.edges[2]) }, { 0.30, scale(p.primary) },
+                { 0.55, scale(p.edges[4]) }, { 0.80, scale(p.secondary) },
+                { 1.00, scale(p.edges[3]) },
+            };
+        }
+    } else if (mode == L"custom") {
+        out.push_back({ 0.0, scale(ParseColorWithSpecialValues(g_settings.miniPlayerAccentColor, 255)) });
+    } else if (mode == L"custom_gradient") {
+        // "color@offset>color@offset..." — @offset (0-1) optional; without any,
+        // the stops spread evenly. Colors are any single-color form (no > or $).
+        const std::wstring spec = ThemeHalf(g_settings.miniPlayerAccentGradient);
+        std::vector<std::wstring> tokens;
+        for (size_t i = 0; i <= spec.size();) {
+            const size_t j = spec.find(L'>', i);
+            tokens.push_back(spec.substr(i, j == std::wstring::npos ? j : j - i));
+            if (j == std::wstring::npos) break;
+            i = j + 1;
+        }
+        std::vector<MiniAccentStop> parsed;
+        int missing = 0;
+        for (auto& tok : tokens) {
+            std::wstring t = TrimCopy(tok);
+            if (t.empty()) continue;
+            double offset = -1;
+            if (const size_t at = t.rfind(L'@'); at != std::wstring::npos) {
+                try { offset = std::stod(t.substr(at + 1)); } catch (...) { LOG_IGNORED_EXCEPTION(); }
+                t = TrimCopy(t.substr(0, at));
+            }
+            if (t.empty()) continue;
+            parsed.push_back({ offset, ParseColorWithSpecialValues(t, 255) });
+            if (offset < 0) missing++;
+        }
+        if (!parsed.empty()) {
+            // Fill in the stops that left their offset out, spread evenly.
+            const int n = (int)parsed.size();
+            for (int i = 0, k = 0; i < n; i++)
+                if (parsed[i].offset < 0) parsed[i].offset = missing > 0 ? (double)(k++ + 1) / (missing + 1) : 0.0;
+            std::sort(parsed.begin(), parsed.end(),
+                      [](const MiniAccentStop& a, const MiniAccentStop& b) { return a.offset < b.offset; });
+            for (auto& s : parsed) {
+                s.offset = std::clamp(s.offset, 0.0, 1.0);
+                s.color = scale(s.color);
+                out.push_back(s);
+            }
+        }
+        if (out.empty())   // broken or empty spec: the custom color, or the fallback
+            out.push_back({ 0.0, scale(ParseColorWithSpecialValues(
+                g_settings.miniPlayerAccentColor.empty() ? L"-1 -1 -1" : g_settings.miniPlayerAccentColor, 255)) });
+    } else if (mode == L"liquid_glass") {
+        // A glassy sheen: the accent color (the tint setting) with a bright
+        // specular band through its middle, like light on curved glass.
+        const auto base = ParseColorWithSpecialValues(
+            g_settings.miniPlayerAccentColor.empty() ? L"-1 -1 -1" : g_settings.miniPlayerAccentColor, 255);
+        const winrt::Windows::UI::Color white{ 255, 255, 255, 255 };
+        const winrt::Windows::UI::Color dark{ 255, 20, 20, 20 };
+        out = {
+            { 0.00, scale(MiniAccentMix(base, white, 0.55)) },
+            { 0.42, scale(MiniAccentMix(base, white, 0.15)) },
+            { 0.50, scale(white) },
+            { 0.58, scale(MiniAccentMix(base, dark, 0.10)) },
+            { 1.00, scale(MiniAccentMix(base, dark, 0.30)) },
+        };
+        // Glass stays see-through: cap each stop's alpha (scaled by opacity).
+        const BYTE caps[] = { 150, 215, 90, 215, 150 };
+        for (size_t i = 0; i < out.size(); i++)
+            out[i].color.A = (BYTE)std::lround(caps[i] * opacity);
+    }
+    return out;
+}
+
+// The accent color at offset t (0-1) along its stops; for tints that can't
+// be a gradient (button highlights, the thumb).
+static winrt::Windows::UI::Color MiniAccentAt(const std::vector<MiniAccentStop>& stops, double t) {
+    if (stops.empty()) return MiniAccentFallback();
+    if (stops.size() == 1 || t <= stops.front().offset) return stops.front().color;
+    if (t >= stops.back().offset) return stops.back().color;
+    for (size_t i = 1; i < stops.size(); i++) {
+        if (t <= stops[i].offset) {
+            const double span = stops[i].offset - stops[i - 1].offset;
+            const double f = span > 0 ? (t - stops[i - 1].offset) / span : 0.0;
+            auto lerp = [f](BYTE a, BYTE b) { return (BYTE)std::lround(a + (b - a) * f); };
+            const auto& A = stops[i - 1].color;
+            const auto& B = stops[i].color;
+            return { (BYTE)std::lround(A.A + (B.A - A.A) * f), lerp(A.R, B.R), lerp(A.G, B.G), lerp(A.B, B.B) };
+        }
+    }
+    return stops.back().color;
+}
+
+// The accent as a brush, its gradient turned by "Accent angle" (0 = left to
+// right, 90 = top to bottom). Relative mapping, so it fits any element.
+static Brush MiniPlayerAccentBrush() {
+    const auto stops = MiniPlayerAccentStops();
+    if (stops.empty()) return MakeBrush(MiniAccentFallback());
+    try {
+        if (stops.size() == 1) return MakeBrush(stops[0].color);
+        winrt::Windows::UI::Xaml::Media::LinearGradientBrush brush;
+        const double ang = std::clamp(g_settings.miniPlayerAccentAngle, 0, 360) * 3.141592653589793 / 180.0;
+        const double dx = std::cos(ang), dy = std::sin(ang);
+        brush.StartPoint({ (float)(0.5 - 0.5 * dx), (float)(0.5 - 0.5 * dy) });
+        brush.EndPoint({ (float)(0.5 + 0.5 * dx), (float)(0.5 + 0.5 * dy) });
+        for (const auto& s : stops) {
+            winrt::Windows::UI::Xaml::Media::GradientStop stop;
+            stop.Offset((float)std::clamp(s.offset, 0.0, 1.0));
+            stop.Color(s.color);
+            brush.GradientStops().Append(stop);
+        }
+        return brush;
+    } catch (...) { LOG_IGNORED_EXCEPTION(); }
+    return MakeBrush(stops.front().color);
+}
+
+// One representative accent color, for tints that can't be a gradient.
+static winrt::Windows::UI::Color MiniPlayerAccentKey() {
+    const auto stops = MiniPlayerAccentStops();
+    if (stops.empty()) return MiniAccentFallback();
+    return MiniAccentAt(stops, 0.5);
+}
+
+// Hover/press feedback for the mini player's own buttons. With an accent mode
+// on, the highlight is the accent color instead of the neutral gray; `accentFill`
+// also keeps a faint accent under the normal state (the play/pause button).
+static void SetupMiniPlayerButtonStates(Button const& btn, bool accentFill = false) {
+    auto transparent = MakeBrush({ 0x00, 0, 0, 0 });
+    if (!MiniPlayerAccentActive() || !IsHoverEffectEnabled(g_settings.mediaButtonsHoverEffectMode)) {
+        if (accentFill && MiniPlayerAccentActive()) {
+            auto c = MiniPlayerAccentKey();
+            c.A = (BYTE)(c.A * 90 / 255);
+            SetupCommonStates(btn, MakeBrush(c), transparent, transparent, transparent,
+                              transparent, transparent, transparent, transparent);
+            return;
+        }
+        SetupMediaButtonCommonStates(btn);
+        return;
+    }
+    const auto key = MiniPlayerAccentKey();
+    auto tint = [&key](double f) {
+        auto c = key;
+        c.A = (BYTE)std::lround(c.A * f);
+        return MakeBrush(c);
+    };
+    SetupCommonStates(btn,
+                      accentFill ? tint(0.20) : transparent,
+                      tint(0.32), tint(0.50), transparent,
+                      transparent, transparent, transparent, transparent);
+}
+
+// A glyph override for the expanded player's icons: a hex code point
+// ("E8A7", "0xE8A7") or the character itself; empty keeps `fallback`.
+static std::wstring MiniGlyphText(const std::wstring& setting, const wchar_t* fallback) {
+    const std::wstring s = TrimCopy(setting);
+    if (s.empty()) return fallback;
+    std::wstring hex = s;
+    if (hex.rfind(L"0x", 0) == 0 || hex.rfind(L"0X", 0) == 0) hex = hex.substr(2);
+    bool isHex = hex.size() >= 4 && hex.size() <= 6;
+    for (wchar_t c : hex) isHex = isHex && iswxdigit(c) != 0;
+    if (isHex) {
+        try {
+            const unsigned long cp = std::stoul(hex, nullptr, 16);
+            if (cp > 0 && cp <= 0x10FFFF && !(cp >= 0xD800 && cp <= 0xDFFF))
+                return std::wstring(1, (wchar_t)cp);
+        } catch (...) { LOG_IGNORED_EXCEPTION(); }
+    }
+    return s;
+}
+
+// The icon font the mini player's own icons use, following its icon style.
+static winrt::Windows::UI::Xaml::Media::FontFamily MiniTrayIconFont() {
+    try {
+        return winrt::Windows::UI::Xaml::Media::FontFamily(
+            IsFluentIconStyle(MiniPlayerIconStyle()) ? L"Segoe Fluent Icons" : L"Segoe MDL2 Assets");
+    } catch (...) { LOG_IGNORED_EXCEPTION(); }
+    return winrt::Windows::UI::Xaml::Media::FontFamily(L"Segoe Fluent Icons");
+}
+
+// ---- Custom image icons for the expanded player ----
+// Uploaded pictures live in %LOCALAPPDATA%\FluentMedia\Icons as real files, so
+// they persist across restarts and don't bloat the settings storage. The
+// settings only keep each button's pick: the file's name without extension
+// (its "stem"). Display names the user gives them live in the mod's storage.
+
+struct MiniIconFile {
+    std::wstring stem;    // what the iconImg* settings store
+    std::wstring name;    // what the settings window shows
+    std::wstring path;    // the file's full path
+    std::wstring ext;     // lowercase, with the dot
+};
+
+// Every button/slot that can take an uploaded icon.
+enum class MiniIconSlot {
+    Shuffle, Prev, Play, Pause, Next, Repeat,
+    OpenApp, Lyrics, VizApp, VizAll, Settings
+};
+
+static const wchar_t* MiniIconSlotSuffix(MiniIconSlot s) {
+    switch (s) {
+        case MiniIconSlot::Shuffle:  return L"Shuffle";
+        case MiniIconSlot::Prev:     return L"Prev";
+        case MiniIconSlot::Play:     return L"Play";
+        case MiniIconSlot::Pause:    return L"Pause";
+        case MiniIconSlot::Next:     return L"Next";
+        case MiniIconSlot::Repeat:   return L"Repeat";
+        case MiniIconSlot::OpenApp:  return L"OpenApp";
+        case MiniIconSlot::Lyrics:   return L"Lyrics";
+        case MiniIconSlot::VizApp:   return L"VizApp";
+        case MiniIconSlot::VizAll:   return L"VizAll";
+        case MiniIconSlot::Settings: return L"Settings";
+    }
+    return L"";
+}
+static const wchar_t* MiniIconSlotLabel(MiniIconSlot s) {
+    switch (s) {
+        case MiniIconSlot::Shuffle:  return L"Shuffle image";
+        case MiniIconSlot::Prev:     return L"Previous image";
+        case MiniIconSlot::Play:     return L"Play image";
+        case MiniIconSlot::Pause:    return L"Pause image";
+        case MiniIconSlot::Next:     return L"Next image";
+        case MiniIconSlot::Repeat:   return L"Repeat image";
+        case MiniIconSlot::OpenApp:  return L"Open-app tray image";
+        case MiniIconSlot::Lyrics:   return L"Lyrics tray image";
+        case MiniIconSlot::VizApp:   return L"Visualizer image, app";
+        case MiniIconSlot::VizAll:   return L"Visualizer image, all audio";
+        case MiniIconSlot::Settings: return L"Settings tray image";
+    }
+    return L"";
+}
+static MiniIconSlot MiniSlotForCommand(MediaCommand cmd, bool playing) {
+    switch (cmd) {
+        case MediaCommand::Shuffle:   return MiniIconSlot::Shuffle;
+        case MediaCommand::Previous:  return MiniIconSlot::Prev;
+        case MediaCommand::PlayPause: return playing ? MiniIconSlot::Pause : MiniIconSlot::Play;
+        case MediaCommand::Next:      return MiniIconSlot::Next;
+        case MediaCommand::Repeat:    return MiniIconSlot::Repeat;
+        default:                      return MiniIconSlot::Settings;   // unused
+    }
+}
+// The picked icon's stem for a slot, or "" for the glyph. Read from g_settings
+// like the glyph overrides, so saved picks apply before the window's edits do.
+static std::wstring MiniIconSlotImageId(MiniIconSlot s) {
+    switch (s) {
+        case MiniIconSlot::Shuffle:  return TrimCopy(g_settings.miniPlayerIconImgShuffle);
+        case MiniIconSlot::Prev:     return TrimCopy(g_settings.miniPlayerIconImgPrev);
+        case MiniIconSlot::Play:     return TrimCopy(g_settings.miniPlayerIconImgPlay);
+        case MiniIconSlot::Pause:    return TrimCopy(g_settings.miniPlayerIconImgPause);
+        case MiniIconSlot::Next:     return TrimCopy(g_settings.miniPlayerIconImgNext);
+        case MiniIconSlot::Repeat:   return TrimCopy(g_settings.miniPlayerIconImgRepeat);
+        case MiniIconSlot::OpenApp:  return TrimCopy(g_settings.miniPlayerIconImgOpenApp);
+        case MiniIconSlot::Lyrics:   return TrimCopy(g_settings.miniPlayerIconImgLyrics);
+        case MiniIconSlot::VizApp:   return TrimCopy(g_settings.miniPlayerIconImgVizApp);
+        case MiniIconSlot::VizAll:   return TrimCopy(g_settings.miniPlayerIconImgVizAll);
+        case MiniIconSlot::Settings: return TrimCopy(g_settings.miniPlayerIconImgSettings);
+    }
+    return L"";
+}
+
+static std::wstring MiniIconDir() {
+    std::wstring dir;
+    wchar_t* known = nullptr;
+    if (SUCCEEDED(SHGetKnownFolderPath(FOLDERID_LocalAppData, KF_FLAG_DEFAULT, nullptr, &known)) && known) {
+        dir = known;
+        CoTaskMemFree(known);
+    }
+    if (dir.empty()) {
+        wchar_t tmp[MAX_PATH]{};
+        if (GetTempPathW(MAX_PATH, tmp)) dir = tmp;
+    }
+    dir += L"\\FluentMedia\\Icons";
+    std::error_code ec;
+    std::filesystem::create_directories(dir, ec);
+    return dir;
+}
+
+static bool MiniIconExtOk(const std::wstring& ext) {
+    static const wchar_t* const ok[] = {
+        L".png", L".jpg", L".jpeg", L".webp", L".gif", L".bmp", L".svg", L".ico"
+    };
+    for (auto* e : ok) if (ext == e) return true;
+    return false;
+}
+
+// A file name's stem made safe as an id: [A-Za-z0-9_-] only.
+static std::wstring MiniIconStemFromName(const std::wstring& s) {
+    std::wstring out;
+    for (wchar_t c : s) {
+        if (iswalnum(c) || c == L'_' || c == L'-') out += c;
+        else if (!out.empty() && out.back() != L'_') out += L'_';
+    }
+    while (!out.empty() && out.back() == L'_') out.pop_back();
+    if (out.size() > 48) { out.resize(48); while (!out.empty() && out.back() == L'_') out.pop_back(); }
+    return out;
+}
+static std::wstring MiniIconPrettyName(const std::wstring& stem) {
+    std::wstring out;
+    bool dash = false;
+    for (wchar_t c : stem) {
+        if (c == L'_' || c == L'-') { dash = !out.empty(); continue; }
+        if (dash) { out += L' '; dash = false; }
+        out += c;
+    }
+    return out.empty() ? stem : out;
+}
+
+// Display names, "stem=name;stem=name" in the mod's storage; a stem without an
+// entry shows its pretty name.
+static constexpr const wchar_t* MINI_ICON_NAMES_KEY = L"MiniPlayerIconNames";
+static std::map<std::wstring, std::wstring> MiniIconNameMap() {
+    std::map<std::wstring, std::wstring> out;
+    wchar_t buf[4096]{};
+    Wh_GetStringValue(MINI_ICON_NAMES_KEY, buf, ARRAYSIZE(buf));
+    std::wstring all = buf;
+    for (size_t at = 0;;) {
+        const size_t sep = all.find(L';', at);
+        const std::wstring e = all.substr(at, sep == std::wstring::npos ? std::wstring::npos : sep - at);
+        const size_t eq = e.find(L'=');
+        if (eq != std::wstring::npos && eq > 0)
+            out[e.substr(0, eq)] = e.substr(eq + 1);
+        if (sep == std::wstring::npos) break;
+        at = sep + 1;
+    }
+    return out;
+}
+static void SaveMiniIconNameMap(const std::map<std::wstring, std::wstring>& names) {
+    std::wstring all;
+    for (const auto& [stem, name] : names) {
+        if (all.size() > 3800) break;
+        if (!all.empty()) all += L';';
+        all += stem + L'=' + name;
+    }
+    Wh_SetStringValue(MINI_ICON_NAMES_KEY, all.c_str());
+}
+static std::wstring MiniIconCleanName(std::wstring name) {
+    std::wstring out;
+    for (wchar_t c : name) {
+        if (c == L';' || c == L'=' || c == L'|' || c == L'\r' || c == L'\n' || c == L'\t') continue;
+        out += c;
+    }
+    out = TrimCopy(out);
+    if (out.size() > 48) out.resize(48);
+    return TrimCopy(out);
+}
+
+// Every icon file in the library folder, name-sorted. Stems are unique
+// case-insensitively (the first one found wins).
+static std::vector<MiniIconFile> MiniIconLibrary() {
+    std::vector<MiniIconFile> out;
+    const std::wstring dir = MiniIconDir();
+    const auto names = MiniIconNameMap();
+    std::set<std::wstring> seen;
+    std::error_code ec;
+    for (const auto& de : std::filesystem::directory_iterator(dir, ec)) {
+        if (!de.is_regular_file(ec)) continue;
+        const auto p = de.path();
+        std::wstring ext = p.extension().wstring();
+        for (auto& c : ext) c = (wchar_t)towlower(c);
+        if (!MiniIconExtOk(ext)) continue;
+        const std::wstring stem = p.stem().wstring();
+        if (stem.empty()) continue;
+        std::wstring low;
+        for (wchar_t c : stem) low += (wchar_t)towlower(c);
+        if (!seen.insert(low).second) continue;
+        MiniIconFile f;
+        f.stem = stem;
+        f.ext = ext;
+        f.path = p.wstring();
+        if (auto it = names.find(stem); it != names.end()) f.name = it->second;
+        else {
+            // Names are keyed by the exact stem; try the lowercase match too.
+            bool found = false;
+            for (const auto& [k, v] : names)
+                if (_wcsicmp(k.c_str(), stem.c_str()) == 0) { f.name = v; found = true; break; }
+            if (!found) f.name = MiniIconPrettyName(stem);
+        }
+        out.push_back(std::move(f));
+    }
+    std::sort(out.begin(), out.end(), [](const MiniIconFile& a, const MiniIconFile& b) {
+        return _wcsicmp(a.name.c_str(), b.name.c_str()) < 0;
+    });
+    return out;
+}
+static bool MiniIconFindFile(const std::wstring& stemIn, MiniIconFile& out) {
+    const std::wstring stem = TrimCopy(stemIn);
+    if (stem.empty()) return false;
+    for (const auto& f : MiniIconLibrary())
+        if (_wcsicmp(f.stem.c_str(), stem.c_str()) == 0) { out = f; return true; }
+    return false;
+}
+
+// The decoded picture, cached by path and re-read when the file changes.
+struct MiniIconBitmap {
+    int w = 0, h = 0;
+    std::vector<BYTE> pixels;    // PBGRA, longest side <= 128 (raster only)
+    bool svg = false;
+    std::vector<BYTE> bytes;     // the file itself (svg only)
+    std::filesystem::file_time_type writeTime{};
+    uintmax_t fileSize = 0;
+};
+static std::mutex g_miniIconCacheMtx;
+static std::unordered_map<std::wstring, std::shared_ptr<MiniIconBitmap>> g_miniIconCache;
+
+static bool MiniIconReadBytes(const std::wstring& path, std::vector<BYTE>& out) {
+    std::ifstream f(std::filesystem::path(path), std::ios::binary);
+    if (!f) return false;
+    f.seekg(0, std::ios::end);
+    const auto size = f.tellg();
+    if (size <= 0 || size > 33554432ll) return false;   // 32 MB is far past any icon
+    f.seekg(0, std::ios::beg);
+    out.resize((size_t)size);
+    f.read(reinterpret_cast<char*>(out.data()), size);
+    return f.good() || f.eof();
+}
+
+static std::shared_ptr<const MiniIconBitmap> LoadMiniIconBitmap(const MiniIconFile& f) {
+    std::error_code ec;
+    const auto wt = std::filesystem::last_write_time(f.path, ec);
+    const auto sz = std::filesystem::file_size(f.path, ec);
+    if (ec) return nullptr;
+    std::wstring key = f.path;
+    for (auto& c : key) c = (wchar_t)towlower(c);
+    {
+        std::lock_guard<std::mutex> lk(g_miniIconCacheMtx);
+        if (auto it = g_miniIconCache.find(key); it != g_miniIconCache.end()) {
+            const auto& b = *it->second;
+            if (b.writeTime == wt && b.fileSize == sz) return it->second;
+        }
+    }
+    auto bmp = std::make_shared<MiniIconBitmap>();
+    bmp->writeTime = wt;
+    bmp->fileSize = sz;
+    std::vector<BYTE> bytes;
+    if (!MiniIconReadBytes(f.path, bytes)) return nullptr;
+    if (f.ext == L".svg") {
+        bmp->svg = true;
+        bmp->bytes = std::move(bytes);
+    } else {
+        std::wstring info;
+        if (!DecodeImageScaledPBGRA(bytes, 128, bmp->pixels, bmp->w, bmp->h, info) || bmp->w <= 0)
+            return nullptr;
+    }
+    {
+        std::lock_guard<std::mutex> lk(g_miniIconCacheMtx);
+        if (g_miniIconCache.size() > 64) g_miniIconCache.clear();
+        g_miniIconCache[key] = bmp;
+    }
+    return bmp;
+}
+
+// The icon's pixels as they should draw: the tint color as a silhouette when
+// "Icon tint color" is set (the picture's alpha is the shape), its own colors
+// otherwise; "Icon image opacity" folds into the alpha either way.
+static std::vector<BYTE> MiniIconDisplayPixels(const MiniIconBitmap& src) {
+    const size_t n = (size_t)src.w * src.h;
+    std::vector<BYTE> out(n * 4);
+    const int op = std::clamp(g_settings.miniPlayerIconImgOpacity, 0, 100);
+    winrt::Windows::UI::Color tint{ 0, 0, 0, 0 };
+    const bool tinted = TryParsePlainColor(TrimCopy(g_settings.miniPlayerIconImgTint), tint);
+    for (size_t i = 0; i < n; i++) {
+        const BYTE* s = &src.pixels[i * 4];
+        BYTE* d = &out[i * 4];
+        const unsigned sa = s[3];
+        const unsigned na = (sa * (unsigned)op + 127) / 255;
+        d[3] = (BYTE)na;
+        if (tinted) {
+            d[0] = (BYTE)((tint.B * na + 127) / 255);
+            d[1] = (BYTE)((tint.G * na + 127) / 255);
+            d[2] = (BYTE)((tint.R * na + 127) / 255);
+        } else if (sa > 0) {
+            // PBGRA: rescale the premultiplied color to the new alpha.
+            d[0] = (BYTE)((s[0] * na + sa / 2) / sa);
+            d[1] = (BYTE)((s[1] * na + sa / 2) / sa);
+            d[2] = (BYTE)((s[2] * na + sa / 2) / sa);
+        } else {
+            d[0] = d[1] = d[2] = 0;
+        }
+    }
+    return out;
+}
+
+// The uploaded icon as an element sized like the glyph it replaces
+// (`glyphPx` is the glyph's pixel size before "Icon image size" scaling), or
+// nullptr when there's no such icon — callers fall back to the glyph.
+static FrameworkElement MakeMiniIconImage(const std::wstring& stemIn, double glyphPx) {
+    MiniIconFile f;
+    if (!MiniIconFindFile(stemIn, f)) return nullptr;
+    const auto bmp = LoadMiniIconBitmap(f);
+    if (!bmp) return nullptr;
+    const double scale = std::clamp(g_settings.miniPlayerIconImgScale, 25, 400) / 100.0;
+    const double px = std::max(10.0, glyphPx * scale);
+    try {
+        Controls::Image img;
+        img.Width(px);
+        img.Height(px);
+        img.Stretch(Stretch::Uniform);
+        img.HorizontalAlignment(HorizontalAlignment::Center);
+        img.VerticalAlignment(VerticalAlignment::Center);
+        if (bmp->svg) {
+            // SVGs can't go through WIC; XAML's own SVG source shows them, but
+            // only untinted (the tint silhouette needs pixels).
+            auto rs = BytesStream(bmp->bytes);
+            if (!rs) return nullptr;
+            winrt::Windows::UI::Xaml::Media::Imaging::SvgImageSource svg;
+            svg.SetSourceAsync(rs);
+            img.Source(svg);
+            img.Opacity(std::clamp(g_settings.miniPlayerIconImgOpacity, 0, 100) / 100.0);
+        } else {
+            if (bmp->w <= 0 || bmp->pixels.empty()) return nullptr;
+            const auto disp = MiniIconDisplayPixels(*bmp);
+            WriteableBitmap wb(bmp->w, bmp->h);
+            auto buf = wb.PixelBuffer();
+            BYTE* dst = nullptr;
+            buf.as<Windows::Storage::Streams::IBufferByteAccess>()->Buffer(&dst);
+            if (!dst) return nullptr;
+            memcpy(dst, disp.data(), disp.size());
+            buf.Length((UINT32)disp.size());
+            wb.Invalidate();
+            img.Source(wb);
+        }
+        return img;
+    } catch (...) { LOG_IGNORED_EXCEPTION(); }
+    return nullptr;
+}
+
+// The glyph pixel size the transport buttons ask their icons for.
+static double MiniGlyphPx() {
+    return g_settings.miniPlayerButtonIconSize > 0 ? (double)g_settings.miniPlayerButtonIconSize : 16.0;
+}
+
+// Opacity for whatever a button's icon content is (glyph or image).
+static void SetMiniContentOpacity(winrt::Windows::Foundation::IInspectable const& content, double v) {
+    try {
+        if (auto fe = content.try_as<FrameworkElement>()) fe.Opacity(v);
+    } catch (...) { LOG_IGNORED_EXCEPTION(); }
 }
 
 // The blurred cover layer's opacity: whole when a solid color is under it (the
@@ -10572,7 +11753,6 @@ struct LyricsState {
 static std::mutex g_lyricsMtx;   // both of the above
 static std::atomic<int> g_lyricsGen{0};
 static std::atomic<int> g_lyricsVersion{0};   // bumped whenever g_lyrics changes
-
 // The mini player's lyrics button: shown or hidden, for this session. Unset is hidden.
 [[clang::no_destroy]] static std::optional<bool> g_miniLyricsToggle;
 static bool MiniLyricsShown() {
@@ -10796,6 +11976,7 @@ static std::vector<LyricLine> ParseLrc(const std::wstring& lrc) {
     std::stable_sort(out.begin(), out.end(), [](const LyricLine& a, const LyricLine& b) { return a.ms < b.ms; });
     return out;
 }
+
 
 // The best of LRCLIB's tracks for a song `songSec` long (0: unknown): synced
 // before plain, close in length; one more than 20 s off is another recording.
@@ -13370,7 +14551,12 @@ static void UpdateMiniSeekThumb() {
             if (range > 0) ratio = std::clamp((g_miniPlayerSeekRef.Value() - g_miniPlayerSeekRef.Minimum()) / range, 0.0, 1.0);
         } catch (...) { LOG_IGNORED_EXCEPTION(); }
     }
-    auto c = VizLerp3(g_miniSeekPaint.left, g_miniSeekPaint.mid, g_miniSeekPaint.right, (float)ratio);
+    winrt::Windows::UI::Color c;
+    if (MiniPlayerAccentActive()) {
+        c = MiniAccentAt(MiniPlayerAccentStops(), ratio);
+    } else {
+        c = VizLerp3(g_miniSeekPaint.left, g_miniSeekPaint.mid, g_miniSeekPaint.right, (float)ratio);
+    }
     c.A = 255;  // the thumb stays solid at any bar opacity
     for (int look = 0; look < 3; look++) g_miniSeekPaint.thumb[look].Color(MiniSeekShade(c, look));
 }
@@ -13379,6 +14565,21 @@ static void UpdateMiniSeekThumb() {
 // gradient seek bar" (while there's a cover), its color and second color as
 // a gradient with "Two-color seek bar", otherwise its one color at both.
 static void MiniSeekEndColors(winrt::Windows::UI::Color& left, winrt::Windows::UI::Color& right, winrt::Windows::UI::Color& mid) {
+    if (MiniPlayerAccentActive()) {
+        // The accent's own stops, sampled at the ends and the middle; the
+        // seek bar's opacity stacks on top of the accent's.
+        const auto stops = MiniPlayerAccentStops();
+        if (!stops.empty()) {
+            const BYTE seekA = OpacityToAlpha(g_settings.miniPlayerSeekBarOpacity);
+            auto pick = [&stops, seekA](double t) {
+                auto c = MiniAccentAt(stops, t);
+                c.A = (BYTE)((c.A * seekA + 127) / 255);
+                return c;
+            };
+            left = pick(0.0); mid = pick(0.5); right = pick(1.0);
+            return;
+        }
+    }
     if (ColorSettingEnds(g_settings.miniPlayerSeekBarColor, 255, left, right, &mid)) {
     } else if (g_settings.miniPlayerSeekBarGradient && g_cachedPaletteHash != 0) {
         left  = g_cachedAlbumPalette.primary;
@@ -13400,13 +14601,33 @@ static void RecolorMiniSeekBar(bool force) {
     const size_t hash = g_cachedPaletteHash;
     if (!force && g_miniSeekPaint.painted && g_miniSeekPaint.paletteHash == hash) return;
     try {
-        MiniSeekEndColors(g_miniSeekPaint.left, g_miniSeekPaint.right, g_miniSeekPaint.mid);
-        for (int look = 0; look < 3; look++) {
-            auto stops = g_miniSeekPaint.fill[look].GradientStops();
-            if (stops.Size() < 3) continue;
-            stops.GetAt(0).Color(MiniSeekShade(g_miniSeekPaint.left, look));
-            stops.GetAt(1).Color(MiniSeekShade(g_miniSeekPaint.mid, look));
-            stops.GetAt(2).Color(MiniSeekShade(g_miniSeekPaint.right, look));
+        const auto accentStops = MiniPlayerAccentActive() ? MiniPlayerAccentStops() : std::vector<MiniAccentStop>{};
+        if (!accentStops.empty()) {
+            // The accent can carry any number of stops: rebuild the fill's
+            // gradient with them all, shaded per hover state like before.
+            const BYTE seekA = OpacityToAlpha(g_settings.miniPlayerSeekBarOpacity);
+            for (int look = 0; look < 3; look++) {
+                auto gs = g_miniSeekPaint.fill[look].GradientStops();
+                gs.Clear();
+                for (const auto& s : accentStops) {
+                    auto c = s.color;
+                    c.A = (BYTE)((c.A * seekA + 127) / 255);
+                    winrt::Windows::UI::Xaml::Media::GradientStop stop;
+                    stop.Offset((float)std::clamp(s.offset, 0.0, 1.0));
+                    stop.Color(MiniSeekShade(c, look));
+                    gs.Append(stop);
+                }
+            }
+            g_miniSeekPaint.left = g_miniSeekPaint.mid = g_miniSeekPaint.right = MiniAccentAt(accentStops, 0.5);
+        } else {
+            MiniSeekEndColors(g_miniSeekPaint.left, g_miniSeekPaint.right, g_miniSeekPaint.mid);
+            for (int look = 0; look < 3; look++) {
+                auto stops = g_miniSeekPaint.fill[look].GradientStops();
+                if (stops.Size() < 3) continue;
+                stops.GetAt(0).Color(MiniSeekShade(g_miniSeekPaint.left, look));
+                stops.GetAt(1).Color(MiniSeekShade(g_miniSeekPaint.mid, look));
+                stops.GetAt(2).Color(MiniSeekShade(g_miniSeekPaint.right, look));
+            }
         }
         UpdateMiniSeekThumb();
         g_miniSeekPaint.paletteHash = hash;
@@ -13414,11 +14635,18 @@ static void RecolorMiniSeekBar(bool force) {
     } catch (...) { LOG_IGNORED_EXCEPTION(); }
 }
 
-// The fill's gradient spans the track in pixels, so it needs the track width.
-static void SetMiniSeekTrackWidth(double width) {
+// The fill's gradient spans the track in pixels, so it needs the track size.
+// With an accent gradient on, "Accent angle" turns it (0 = along the bar).
+static void SetMiniSeekTrackWidth(double width, double height = 0.0) {
     if (width <= 1.0) return;
+    double ex = width, ey = 0.0;
+    if (MiniPlayerAccentActive() && height > 0.0) {
+        const double ang = std::clamp(g_settings.miniPlayerAccentAngle, 0, 360) * 3.141592653589793 / 180.0;
+        ex = width * std::cos(ang);
+        ey = height * std::sin(ang);
+    }
     for (auto const& brush : g_miniSeekPaint.fill)
-        if (brush) brush.EndPoint(winrt::Windows::Foundation::Point((float)width, 0.0f));
+        if (brush) brush.EndPoint(winrt::Windows::Foundation::Point((float)ex, (float)ey));
 }
 
 static void ResetMiniSeekPaint() {
@@ -13897,6 +15125,203 @@ static Brush MiniPlayerMicaBrush(bool isLight, bool alt) {
     return MakeBrush(tint);
 }
 
+// The see-through materials added for the expanded player. They are all
+// AcrylicBrush variants: XAML's backdrop source is the only reliable blur of
+// whatever is behind the popup on the taskbar's own window.
+static Brush MiniPlayerGlassBrush(MiniPlayerBackground mode, bool isLight) {
+    const double keep = MiniPlayerMaterialKeep();
+    const double tintAmount = std::clamp(g_settings.miniPlayerGlassTintOpacity, 0, 100) / 100.0;
+    const double frost = std::clamp(g_settings.miniPlayerGlassLuminosity, 0, 100) / 100.0;
+    const winrt::Windows::UI::Color tint = ParseColorWithThemeSupport(g_settings.miniPlayerGlassTint, 255);
+    double tintOpacity = 0.0, luminosity = 0.0;
+    if (mode == MiniPlayerBackground::Glass) {
+        tintOpacity = tintAmount * 0.55;
+        luminosity = 0.10 + frost * 0.55;
+    } else if (mode == MiniPlayerBackground::AcrylicThin) {
+        tintOpacity = tintAmount * 0.28;
+        luminosity = 0.06 + frost * 0.30;
+    } else {   // Frosted
+        tintOpacity = tintAmount * 0.85;
+        luminosity = 0.34 + frost * 0.61;
+    }
+    try {
+        AcrylicBrush brush;
+        brush.BackgroundSource(AcrylicBackgroundSource::Backdrop);
+        brush.TintColor(tint);
+        brush.TintOpacity(std::clamp(tintOpacity * keep, 0.0, 1.0));
+        brush.TintLuminosityOpacity(std::clamp(luminosity * keep, 0.0, 1.0));
+        brush.FallbackColor({(BYTE)std::lround(0xB3 * keep), tint.R, tint.G, tint.B});
+        return brush;
+    } catch (...) { LOG_IGNORED_EXCEPTION(); }
+    const auto fallback = isLight ? winrt::Windows::UI::Color{0x99, tint.R, tint.G, tint.B}
+                                  : winrt::Windows::UI::Color{(BYTE)std::lround(0x80 * keep), tint.R, tint.G, tint.B};
+    return MakeBrush(fallback);
+}
+
+// The lit top edge of a glass card. Drawn inside the background's own rounded
+// clip so it follows the corner radius instead of squaring it off.
+static Border MiniPlayerGlassEdge(bool isLight) {
+    Border edge;
+    edge.IsHitTestVisible(false);
+    edge.BorderThickness({1, 1, 1, 1});
+    edge.CornerRadius({999.0, 999.0, 999.0, 999.0});   // clamped by the parent clip
+    const BYTE alpha = OpacityByte(g_settings.miniPlayerGlassEdgeOpacity);
+    const auto color = ParseColorWithSpecialValues(g_settings.miniPlayerGlassEdgeColor, alpha);
+    LinearGradientBrush shine;
+    shine.StartPoint({0.f, 0.f});
+    shine.EndPoint({0.f, 1.f});
+    GradientStop top, mid, bottom;
+    top.Color({(BYTE)std::min(255, (int)color.A + 60), color.R, color.G, color.B});
+    top.Offset(0.0);
+    mid.Color({0x18, color.R, color.G, color.B});
+    mid.Offset(0.45);
+    bottom.Color({(BYTE)(isLight ? 0x30 : 0x28), color.R, color.G, color.B});
+    bottom.Offset(1.0);
+    shine.GradientStops().Append(top);
+    shine.GradientStops().Append(mid);
+    shine.GradientStops().Append(bottom);
+    edge.BorderBrush(shine);
+    return edge;
+}
+
+// A comma-separated part list: a missing token hides that part too, so one
+// setting covers order and visibility for the tall layouts.
+static bool MiniPlayerPartEnabled(const wchar_t* part) {
+    const std::wstring order = TrimCopy(g_settings.miniPlayerPartOrder);
+    if (order.empty()) return true;
+    size_t pos = 0;
+    while (pos <= order.size()) {
+        size_t end = order.find_first_of(L", \t", pos);
+        const std::wstring token = order.substr(pos, end == std::wstring::npos ? std::wstring::npos : end - pos);
+        if (token == part) return true;
+        if (end == std::wstring::npos) break;
+        pos = end + 1;
+    }
+    return false;
+}
+
+// Text overrides shared by the title and artist. Empty color/size/family mean
+// "the player's own look", so defaults stay pixel-identical.
+static void ApplyMiniPlayerTextStyle(TextBlock const& text, bool title) {
+    if (!text) return;
+    const bool show = (title ? g_settings.miniPlayerShowTitle : g_settings.miniPlayerShowArtist) &&
+                      MiniPlayerPartEnabled(title ? L"title" : L"artist");
+    text.Visibility(show ? Visibility::Visible : Visibility::Collapsed);
+    const int size = title ? g_settings.miniPlayerTitleFontSize : g_settings.miniPlayerArtistFontSize;
+    if (size > 0) text.FontSize((double)size);
+    if (!g_settings.miniPlayerFontFamily.empty()) {
+        try { text.FontFamily(Media::FontFamily(g_settings.miniPlayerFontFamily)); }
+        catch (...) { LOG_IGNORED_EXCEPTION(); }
+    }
+    const std::wstring& colorSetting = title ? g_settings.miniPlayerTitleColor : g_settings.miniPlayerArtistColor;
+    const int opacity = title ? g_settings.miniPlayerTitleOpacity : g_settings.miniPlayerArtistOpacity;
+    if (!colorSetting.empty()) {
+        // The opacity rides in the brush's alpha; the element itself stays solid.
+        text.Foreground(ColorSettingBrush(colorSetting, OpacityByte(opacity)));
+        text.Opacity(1.0);
+    } else {
+        text.Opacity(std::clamp(opacity, 0, 100) / 100.0);
+    }
+    const std::wstring& align = g_settings.miniPlayerTextAlign;
+    if (align == L"left" || align == L"center" || align == L"right") {
+        const HorizontalAlignment h = align == L"left" ? HorizontalAlignment::Left
+            : align == L"right" ? HorizontalAlignment::Right : HorizontalAlignment::Center;
+        const TextAlignment t = align == L"left" ? TextAlignment::Left
+            : align == L"right" ? TextAlignment::Right : TextAlignment::Center;
+        text.HorizontalAlignment(h);
+        text.TextAlignment(t);
+    }
+}
+
+static winrt::Windows::UI::Text::FontWeight MiniPlayerTitleWeight() {
+    if (g_settings.miniPlayerTitleWeight == L"regular") return winrt::Windows::UI::Text::FontWeights::Normal();
+    if (g_settings.miniPlayerTitleWeight == L"bold") return winrt::Windows::UI::Text::FontWeights::Bold();
+    if (g_settings.miniPlayerTitleWeight == L"semi_bold") return winrt::Windows::UI::Text::FontWeights::SemiBold();
+    return winrt::Windows::UI::Text::FontWeights::SemiBold();
+}
+
+static Brush MiniPlayerButtonBrush() {
+    const int opacity = std::clamp(g_settings.buttonColorOpacity * g_settings.miniPlayerButtonOpacity / 100, 0, 100);
+    if (g_settings.miniPlayerButtonColor.empty())
+        return ColorSettingBrush(g_settings.buttonColor, OpacityByte(opacity));
+    return ColorSettingBrush(g_settings.miniPlayerButtonColor, OpacityByte(g_settings.miniPlayerButtonOpacity));
+}
+
+// The transport button's glyph text: icon style + the per-button override.
+static std::wstring MiniGlyphTextForCommand(MediaCommand cmd, bool playing) {
+    const wchar_t* glyph = GetGlyphWithStyle(cmd, MiniPlayerIconStyle(), playing);
+    switch (cmd) {
+        case MediaCommand::Shuffle:   return MiniGlyphText(g_settings.miniPlayerGlyphShuffle, glyph);
+        case MediaCommand::Previous:  return MiniGlyphText(g_settings.miniPlayerGlyphPrev, glyph);
+        case MediaCommand::PlayPause:
+            return MiniGlyphText(playing ? g_settings.miniPlayerGlyphPause : g_settings.miniPlayerGlyphPlay, glyph);
+        case MediaCommand::Next:      return MiniGlyphText(g_settings.miniPlayerGlyphNext, glyph);
+        case MediaCommand::Repeat:    return MiniGlyphText(g_settings.miniPlayerGlyphRepeat, glyph);
+        default:                      return glyph;
+    }
+}
+
+// A transport button's icon content: the assigned uploaded image when there
+// is one, else the glyph TextBlock. Tag tells refresh code which it is
+// ("img:<stem>" or "glyph") so it only rebuilds on a real change.
+static FrameworkElement MiniTransportIconElement(const wchar_t* name, MediaCommand cmd,
+                                                 bool playing, double fontPx) {
+    const MiniIconSlot slot = MiniSlotForCommand(cmd, playing);
+    const std::wstring imgId = MiniIconSlotImageId(slot);
+    if (!imgId.empty()) {
+        if (auto img = MakeMiniIconImage(imgId, fontPx)) {
+            try {
+                img.Name(winrt::hstring(std::wstring(name) + L"Icon"));
+                img.Tag(winrt::box_value(winrt::hstring(L"img:" + imgId)));
+            } catch (...) { LOG_IGNORED_EXCEPTION(); }
+            return img;
+        }
+    }
+    const bool useFluentIcons = IsFluentIconStyle(MiniPlayerIconStyle());
+    TextBlock iconText;
+    iconText.Name(winrt::hstring(std::wstring(name) + L"Icon"));
+    iconText.Text(winrt::hstring(MiniGlyphTextForCommand(cmd, playing)));
+    iconText.FontSize(fontPx);
+    try {
+        iconText.FontFamily(Media::FontFamily(useFluentIcons ? L"Segoe Fluent Icons" : L"Segoe MDL2 Assets"));
+    } catch (...) {
+        try { iconText.FontFamily(Media::FontFamily(L"Segoe MDL2 Assets")); } catch (...) { LOG_IGNORED_EXCEPTION(); }
+    }
+    iconText.Foreground(MiniPlayerButtonBrush());
+    iconText.HorizontalAlignment(HorizontalAlignment::Center);
+    iconText.VerticalAlignment(VerticalAlignment::Center);
+    try { iconText.Tag(winrt::box_value(winrt::hstring(L"glyph"))); } catch (...) { LOG_IGNORED_EXCEPTION(); }
+    return iconText;
+}
+
+// Keeps a transport button's icon in step with the play state, the repeat
+// mode and the icon settings: same-kind content is only re-texted, a change
+// of image assignment or state rebuilds it.
+static void SyncMiniTransportIcon(Button const& btn, const wchar_t* name,
+                                  MediaCommand cmd, bool playing) {
+    if (!btn) return;
+    const double fontPx = MiniGlyphPx();
+    const MiniIconSlot slot = MiniSlotForCommand(cmd, playing);
+    const std::wstring imgId = MiniIconSlotImageId(slot);
+    const std::wstring want = imgId.empty() ? L"glyph" : L"img:" + imgId;
+    FrameworkElement cur{ nullptr };
+    std::wstring curTag;
+    try {
+        if (auto c = btn.Content()) {
+            cur = c.try_as<FrameworkElement>();
+            if (cur) curTag = winrt::unbox_value_or<winrt::hstring>(cur.Tag(), L"").c_str();
+        }
+    } catch (...) { LOG_IGNORED_EXCEPTION(); }
+    if (cur && curTag == want) {
+        if (imgId.empty()) {
+            if (auto t = cur.try_as<TextBlock>())
+                t.Text(winrt::hstring(MiniGlyphTextForCommand(cmd, playing)));
+        }
+        return;
+    }
+    btn.Content(MiniTransportIconElement(name, cmd, playing, fontPx));
+}
+
 // An album color pulled most of the way to the menu's own base color, so the
 // theme-colored text stays readable whatever the cover looks like.
 static winrt::Windows::UI::Color MiniPlayerAlbumTone(winrt::Windows::UI::Color album, bool isLight, BYTE alpha) {
@@ -13912,56 +15337,219 @@ static winrt::Windows::UI::Color MiniPlayerAlbumTone(winrt::Windows::UI::Color a
 // the gradient also the palette, which the player works out a moment after
 // the art arrives.
 static uint64_t MiniPlayerBackgroundKey(uint64_t thumbHash) {
-    if (g_settings.miniPlayerBackground == MiniPlayerBackground::AlbumGradient)
+    const auto mode = g_settings.miniPlayerBackground;
+    if (mode == MiniPlayerBackground::AlbumGradient)
         return thumbHash * 31 + g_cachedPaletteHash;
+    if (mode == MiniPlayerBackground::AlbumArt || mode == MiniPlayerBackground::AlbumArtBlur)
+        return thumbHash * 31 + (uint64_t)g_settings.miniPlayerAlbumBlurRadius;
     return thumbHash;
+}
+
+// The expanded player's own cover layer. Radius 0 is the sharp cover; anything
+// above it goes through the same small blurred-working-copy path as the player.
+static Brush MiniPlayerAlbumBrush(const std::vector<BYTE>& thumbBytes, int radius) {
+    if (thumbBytes.empty()) return MakeBrush({0x00, 0x00, 0x00, 0x00});
+    BlurBgCache* cache = &g_miniBlurBgCache;
+    if (radius <= 0) {
+        std::vector<BYTE> pixels;
+        int w = 0, h = 0;
+        if (!DecodeImageToBGRA(thumbBytes, pixels, w, h, 256) || w <= 0 || h <= 0) {
+            cache->Invalidate();
+            return MakeBrush({0x00, 0x00, 0x00, 0x00});
+        }
+        cache->Invalidate();
+        try {
+            WriteableBitmap wb(w, h);
+            auto buf = wb.PixelBuffer();
+            auto access = buf.as<Windows::Storage::Streams::IBufferByteAccess>();
+            BYTE* out = nullptr;
+            access->Buffer(&out);
+            const size_t bytes = pixels.size();
+            if (out && pixels.size() <= UINT32_MAX) {
+                memcpy(out, pixels.data(), pixels.size());
+                buf.Length((UINT32)pixels.size());
+                wb.Invalidate();
+                ImageBrush brush;
+                brush.ImageSource(wb);
+                brush.Stretch(Stretch::UniformToFill);
+                brush.AlignmentX(AlignmentX::Center);
+                brush.AlignmentY(AlignmentY::Center);
+                brush.Opacity(std::clamp(g_settings.miniPlayerAlbumArtOpacity, 0, 100) / 100.0);
+                return brush;
+            }
+        } catch (...) { LOG_IGNORED_EXCEPTION(); }
+        return MakeBrush({0x00, 0x00, 0x00, 0x00});
+    }
+    if (!UpdateAlbumBlurBgCacheWith(thumbBytes, radius, *cache) || cache->blurredPixels.empty())
+        return MakeBrush({0x00, 0x00, 0x00, 0x00});
+    try {
+        const int w = cache->width, h = cache->height;
+        if (w <= 0 || h <= 0) return MakeBrush({0x00, 0x00, 0x00, 0x00});
+        const size_t bytesNeeded = (size_t)w * h * 4;
+        if (cache->blurredPixels.size() < bytesNeeded) return MakeBrush({0x00, 0x00, 0x00, 0x00});
+        WriteableBitmap wb(w, h);
+        auto buf = wb.PixelBuffer();
+        auto access = buf.as<Windows::Storage::Streams::IBufferByteAccess>();
+        BYTE* out = nullptr;
+        access->Buffer(&out);
+        if (out) memcpy(out, cache->blurredPixels.data(), bytesNeeded);
+        buf.Length((UINT32)bytesNeeded);
+        wb.Invalidate();
+        ImageBrush brush;
+        brush.ImageSource(wb);
+        brush.Stretch(Stretch::UniformToFill);
+        brush.AlignmentX(AlignmentX::Center);
+        brush.AlignmentY(AlignmentY::Center);
+        brush.Opacity(std::clamp(g_settings.miniPlayerAlbumArtOpacity, 0, 100) / 100.0);
+        return brush;
+    } catch (...) { LOG_IGNORED_EXCEPTION(); }
+    return MakeBrush({0x00, 0x00, 0x00, 0x00});
+}
+
+// A vertical or diagonal gradient from the two color settings, with the same
+// "light$dark" and special color codes as every other color setting.
+static Brush MiniPlayerGradientBrush() {
+    const BYTE alpha = OpacityByte(g_settings.miniPlayerBackgroundOpacity);
+    winrt::Windows::UI::Color a{}, b{}, m{};
+    const bool hasEnds = ColorSettingEnds(g_settings.miniPlayerBackgroundColor, alpha, a, b, &m) != 0;
+    if (!hasEnds) {
+        a = ParseColorWithSpecialValues(g_settings.miniPlayerBackgroundColor, alpha);
+        b = ParseColorWithSpecialValues(g_settings.miniPlayerBackgroundColor2, alpha);
+        m = HalfwayColor(a, b);
+    }
+    try {
+        LinearGradientBrush brush;
+        const double angle = std::fmod((double)g_settings.miniPlayerGradientAngle, 360.0) * 3.14159265358979323846 / 180.0;
+        const double sx = 0.5 - 0.5 * std::cos(angle), sy = 0.5 - 0.5 * std::sin(angle);
+        brush.StartPoint({(float)sx, (float)sy});
+        brush.EndPoint({(float)(1.0 - sx), (float)(1.0 - sy)});
+        const double balance = std::clamp(g_settings.miniPlayerGradientBalance, 0, 100) / 100.0;
+        const std::pair<double, winrt::Windows::UI::Color> stops[] = {
+            {0.0, a}, {balance, m}, {1.0, b}
+        };
+        for (auto const& [offset, color] : stops) {
+            GradientStop stop;
+            stop.Offset(offset);
+            stop.Color(color);
+            brush.GradientStops().Append(stop);
+        }
+        return brush;
+    } catch (...) { LOG_IGNORED_EXCEPTION(); }
+    return MakeBrush(a);
+}
+
+// The dim layer over an album backdrop: flat, or a top-to-bottom fade so the
+// cover stays readable without hiding it completely.
+static void AddMiniPlayerDimLayer(Border const& target) {
+    const int opacity = std::clamp(g_settings.miniPlayerDimOpacity, 0, 100);
+    if (opacity <= 0) return;
+    try {
+        Grid layer;
+        layer.IsHitTestVisible(false);
+        const BYTE alpha = OpacityByte(opacity);
+        const auto dimColor = ParseColorWithSpecialValues(g_settings.miniPlayerDimColor, alpha);
+        Border dim;
+        dim.IsHitTestVisible(false);
+        dim.CornerRadius(target.CornerRadius());
+        if (g_settings.miniPlayerDimGradient) {
+            LinearGradientBrush fade;
+            fade.StartPoint({0.f, 0.f});
+            fade.EndPoint({0.f, 1.f});
+            GradientStop top, bottom;
+            top.Color({0, dimColor.R, dimColor.G, dimColor.B});
+            top.Offset(0.0);
+            bottom.Color(dimColor);
+            bottom.Offset(1.0);
+            fade.GradientStops().Append(top);
+            fade.GradientStops().Append(bottom);
+            dim.Background(fade);
+        } else {
+            dim.Background(MakeBrush(dimColor));
+        }
+        layer.Children().Append(dim);
+        if (auto old = target.Child()) {
+            if (auto grid = old.try_as<Grid>()) grid.Children().Append(layer);
+            else {
+                Grid combined;
+                combined.Children().Append(old);
+                combined.Children().Append(layer);
+                target.Child(combined);
+            }
+        } else {
+            target.Child(layer);
+        }
+    } catch (...) { LOG_IGNORED_EXCEPTION(); }
 }
 
 static void ApplyMiniPlayerBackground(Border const& target, bool isLight,
                                       const std::vector<BYTE>& thumbBytes, uint64_t thumbHash) {
     if (!target) return;
     g_miniPlayerBgKey = MiniPlayerBackgroundKey(thumbHash);
+    const auto mode = g_settings.miniPlayerBackground;
     const BYTE alpha = (BYTE)std::lround(std::clamp(g_settings.miniPlayerBackgroundOpacity, 0, 100) * 2.55);
     try {
         target.Child(nullptr);
-        switch (g_settings.miniPlayerBackground) {
+        switch (mode) {
+            case MiniPlayerBackground::None:
+                target.Background(MakeBrush({0x00, 0x00, 0x00, 0x00}));
+                return;
             case MiniPlayerBackground::Solid:
                 target.Background(ColorSettingBrush(g_settings.miniPlayerBackgroundColor, alpha));
                 return;
+            case MiniPlayerBackground::Gradient:
+                target.Background(MiniPlayerGradientBrush());
+                return;
+            case MiniPlayerBackground::AlbumArt:
+            case MiniPlayerBackground::AlbumArtBlur:
             case MiniPlayerBackground::AlbumGradient: {
-                if (thumbBytes.empty()) break;
-                // The player's palette when it has one (it only works one out
-                // while album art is on), otherwise this cover's own.
-                const AlbumPalette pal = g_cachedPaletteHash != 0 ? g_cachedAlbumPalette
-                                                                  : ExtractAlbumPalette(thumbBytes);
-                LinearGradientBrush brush;
-                brush.StartPoint({0.0f, 0.0f});
-                brush.EndPoint({1.0f, 1.0f});
-                GradientStop first, second;
-                first.Color(MiniPlayerAlbumTone(pal.primary, isLight, alpha));
-                first.Offset(0.0);
-                second.Color(MiniPlayerAlbumTone(pal.secondary, isLight, alpha));
-                second.Offset(1.0);
-                brush.GradientStops().Append(first);
-                brush.GradientStops().Append(second);
-                target.Background(brush);
+                bool painted = false;
+                if (mode == MiniPlayerBackground::AlbumGradient) {
+                    if (!thumbBytes.empty()) {
+                        const AlbumPalette pal = g_cachedPaletteHash != 0 ? g_cachedAlbumPalette
+                                                                          : ExtractAlbumPalette(thumbBytes);
+                        LinearGradientBrush brush;
+                        brush.StartPoint({0.0f, 0.0f});
+                        brush.EndPoint({1.0f, 1.0f});
+                        GradientStop first, second;
+                        first.Color(MiniPlayerAlbumTone(pal.primary, isLight, alpha));
+                        first.Offset(0.0);
+                        second.Color(MiniPlayerAlbumTone(pal.secondary, isLight, alpha));
+                        second.Offset(1.0);
+                        brush.GradientStops().Append(first);
+                        brush.GradientStops().Append(second);
+                        target.Background(brush);
+                        painted = true;
+                    }
+                } else {
+                    const int radius = mode == MiniPlayerBackground::AlbumArt
+                        ? std::clamp(g_settings.miniPlayerAlbumBlurRadius, 0, 50)
+                        : std::max(1, std::clamp(g_settings.miniPlayerAlbumBlurRadius, 0, 50));
+                    Brush art = MiniPlayerAlbumBrush(thumbBytes, radius);
+                    if (auto solid = art.try_as<ImageBrush>()) {
+                        // Both opacities apply: the backdrop's own and the cover's.
+                        solid.Opacity(solid.Opacity() * std::clamp(g_settings.miniPlayerBackgroundOpacity, 0, 100) / 100.0);
+                        target.Background(art);
+                        painted = true;
+                    }
+                }
+                if (!painted) break;
+                AddMiniPlayerDimLayer(target);
                 return;
             }
-            case MiniPlayerBackground::AlbumArtBlur: {
-                if (thumbBytes.empty()) break;
-                target.Background(MakeAlbumBlurBrush(thumbBytes, 360, 400));
-                // A dim layer in the theme's color keeps the text readable.
-                Border dim;
-                dim.IsHitTestVisible(false);
-                dim.CornerRadius(target.CornerRadius());
-                dim.Background(MakeBrush(isLight ? winrt::Windows::UI::Color{0x99, 0xF2, 0xF2, 0xF2}
-                                                 : winrt::Windows::UI::Color{0x8C, 0x16, 0x16, 0x16}));
-                target.Child(dim);
+            case MiniPlayerBackground::Glass:
+            case MiniPlayerBackground::AcrylicThin:
+            case MiniPlayerBackground::Frosted:
+                target.Background(MiniPlayerGlassBrush(mode, isLight));
+                if (g_settings.miniPlayerGlassEdge) {
+                    Border edge = MiniPlayerGlassEdge(isLight);
+                    edge.CornerRadius(target.CornerRadius());
+                    edge.Margin({1, 1, 1, 1});
+                    target.Child(edge);
+                }
                 return;
-            }
             case MiniPlayerBackground::Mica:
             case MiniPlayerBackground::MicaAlt:
-                target.Background(MiniPlayerMicaBrush(isLight, g_settings.miniPlayerBackground == MiniPlayerBackground::MicaAlt));
+                target.Background(MiniPlayerMicaBrush(isLight, mode == MiniPlayerBackground::MicaAlt));
                 return;
             case MiniPlayerBackground::Acrylic:
                 break;
@@ -13975,7 +15563,9 @@ static void ApplyMiniPlayerBackground(Border const& target, bool isLight,
 static void RefreshMiniPlayerBackground(const std::vector<BYTE>& thumbBytes, uint64_t thumbHash) {
     if (!g_miniPlayerContentBgRef) return;
     const auto mode = g_settings.miniPlayerBackground;
-    if (mode != MiniPlayerBackground::AlbumGradient && mode != MiniPlayerBackground::AlbumArtBlur) return;
+    if (mode != MiniPlayerBackground::AlbumGradient && mode != MiniPlayerBackground::AlbumArtBlur &&
+        mode != MiniPlayerBackground::AlbumArt)
+        return;
     if (MiniPlayerBackgroundKey(thumbHash) == g_miniPlayerBgKey) return;
     ApplyMiniPlayerBackground(g_miniPlayerContentBgRef, IsSystemLightTheme(), thumbBytes, thumbHash);
 }
@@ -14027,6 +15617,9 @@ static void RefreshMiniPlayerFlyoutUI() {
                 displayTitle = title;
             }
             g_miniPlayerTitleRef.Text(winrt::hstring(displayTitle));
+            g_miniPlayerTitleRef.Visibility(
+                (g_settings.miniPlayerShowTitle && MiniPlayerPartEnabled(L"title"))
+                    ? Visibility::Visible : Visibility::Collapsed);
         }
         if (g_miniPlayerArtistRef) {
             std::wstring trimmedArtist = artist;
@@ -14036,17 +15629,18 @@ static void RefreshMiniPlayerFlyoutUI() {
 
             winrt::hstring newArtist = isEmpty ? winrt::hstring(L"") : winrt::hstring(artist);
             g_miniPlayerArtistRef.Text(newArtist);
-            g_miniPlayerArtistRef.Visibility(isEmpty ? Visibility::Collapsed : Visibility::Visible);
+            g_miniPlayerArtistRef.Visibility(
+                (!isEmpty && g_settings.miniPlayerShowArtist && MiniPlayerPartEnabled(L"artist"))
+                    ? Visibility::Visible : Visibility::Collapsed);
         }
 
         if (g_miniPlayerPlayBtnRef) {
             g_miniPlayerPlayBtnRef.IsEnabled(hasMedia);
             g_miniPlayerPlayBtnRef.Opacity(hasMedia ? 1.0 : 0.35);
-            if (auto icon = g_miniPlayerPlayBtnRef.Content().try_as<TextBlock>()) {
-                // Follow the menu's icon style on every refresh, not just at build time.
-                const wchar_t* glyph = GetGlyphWithStyle(MediaCommand::PlayPause, MiniPlayerIconStyle(), isPlaying);
-                icon.Text(winrt::hstring(glyph));
-            }
+            // Follows the icon style, glyph override and image pick on every
+            // refresh, not just at build time.
+            SyncMiniTransportIcon(g_miniPlayerPlayBtnRef, L"FluentMediaMiniPlayerPlayPauseButton",
+                                  MediaCommand::PlayPause, isPlaying);
         }
 
         if (g_miniPlayerPrevBtnRef) {
@@ -14064,22 +15658,18 @@ static void RefreshMiniPlayerFlyoutUI() {
         if (g_miniPlayerShuffleBtnRef) {
             bool enabled = hasMedia && canShuffle;
             g_miniPlayerShuffleBtnRef.IsEnabled(enabled);
-            if (auto icon = g_miniPlayerShuffleBtnRef.Content().try_as<TextBlock>()) {
-                icon.Opacity(enabled && g_shuffleEnabled.load() ? 1.0 : 0.40);
-            }
+            SetMiniContentOpacity(g_miniPlayerShuffleBtnRef.Content(), enabled && g_shuffleEnabled.load() ? 1.0 : 0.40);
         }
 
         if (g_miniPlayerRepeatBtnRef) {
             bool enabled = hasMedia && canRepeat;
             g_miniPlayerRepeatBtnRef.IsEnabled(enabled);
-            if (auto icon = g_miniPlayerRepeatBtnRef.Content().try_as<TextBlock>()) {
-                // Same "refresh re-overwrites the wrong style every tick" bug
-                // as play/pause above - GetGlyphWithStyle case 8 already reads
-                // g_repeatMode itself, so no need to switch on mode here too.
-                RepeatMode mode = g_repeatMode.load();
-                icon.Text(winrt::hstring(GetGlyphWithStyle(MediaCommand::Repeat, MiniPlayerIconStyle())));
-                icon.Opacity(enabled && mode != RepeatMode::Off ? 1.0 : 0.40);
-            }
+            // GetGlyphWithStyle case 8 already reads g_repeatMode itself, so no
+            // need to switch on mode here too.
+            SyncMiniTransportIcon(g_miniPlayerRepeatBtnRef, L"FluentMediaMiniPlayerRepeatButton",
+                                  MediaCommand::Repeat, false);
+            SetMiniContentOpacity(g_miniPlayerRepeatBtnRef.Content(),
+                                  enabled && g_repeatMode.load() != RepeatMode::Off ? 1.0 : 0.40);
         }
 
         if (g_miniPlayerArtRef) {
@@ -14239,7 +15829,11 @@ static void AnimateSessionPill(winrt::Windows::UI::Xaml::Shapes::Rectangle const
     using namespace winrt::Windows::UI::Xaml::Media::Animation;
 
     if (isCurrent) {
-        try {
+        if (MiniPlayerAccentActive()) {
+            // The accent mode's color(s): the now-playing bar follows the
+            // album, the custom color/gradient, or the liquid-glass sheen.
+            pill.Fill(MiniPlayerAccentBrush());
+        } else try {
             auto uiSettings = winrt::Windows::UI::ViewManagement::UISettings();
             auto accentColor = uiSettings.GetColorValue(
                 winrt::Windows::UI::ViewManagement::UIColorType::Accent);
@@ -14353,6 +15947,12 @@ static Button BuildSessionRowButton(const MiniSessionInfo& info, bool isCurrent,
     winrt::Windows::UI::Color bgPressed = isLight
         ? winrt::Windows::UI::Color{0x18, 0x00, 0x00, 0x00}
         : winrt::Windows::UI::Color{0x20, 0xFF, 0xFF, 0xFF};
+    // An accent mode also tints the playing row's selection.
+    if (MiniPlayerAccentActive() && isCurrent) {
+        const auto ac = MiniPlayerAccentKey();
+        bgSelected = { 0x26, ac.R, ac.G, ac.B };
+        bgNormal = bgSelected;
+    }
 
     auto isCurrentFlag = std::make_shared<std::atomic<bool>>(isCurrent);
     {
@@ -14648,9 +16248,34 @@ static double MiniPlayerCornerRadius() {
     return (double)std::clamp(g_settings.miniPlayerCornerRadius, 0, 24);
 }
 
+// A tray button's icon content: the slot's uploaded image when one's
+// assigned, else the glyph TextBlock (Tag "img:<stem>" / "glyph").
+static FrameworkElement MakeMiniTrayIconContent(bool isLight, MiniIconSlot slot,
+                                                const std::wstring& glyph) {
+    const std::wstring imgId = MiniIconSlotImageId(slot);
+    if (!imgId.empty()) {
+        if (auto img = MakeMiniIconImage(imgId, 16.0)) {
+            try { img.Tag(winrt::box_value(winrt::hstring(L"img:" + imgId))); } catch (...) { LOG_IGNORED_EXCEPTION(); }
+            return img;
+        }
+    }
+    TextBlock icon;
+    icon.Text(winrt::hstring(glyph));
+    icon.FontSize(14);
+    icon.FontFamily(MiniTrayIconFont());
+    icon.Foreground(MakeBrush(isLight
+        ? winrt::Windows::UI::Color{0xCC, 0x10, 0x10, 0x10}
+        : winrt::Windows::UI::Color{0xCC, 0xFF, 0xFF, 0xFF}));
+    icon.HorizontalAlignment(HorizontalAlignment::Center);
+    icon.VerticalAlignment(VerticalAlignment::Center);
+    try { icon.Tag(winrt::box_value(winrt::hstring(L"glyph"))); } catch (...) { LOG_IGNORED_EXCEPTION(); }
+    return icon;
+}
+
 // One icon button for the mini player menu's icon tray, styled and animated
 // like the menu's other buttons.
-static Button MakeMiniPlayerTrayIcon(bool isLight, const wchar_t* name, const wchar_t* glyph,
+static Button MakeMiniPlayerTrayIcon(bool isLight, const wchar_t* name, MiniIconSlot slot,
+                                     const std::wstring& glyph,
                                      const std::wstring& tooltip, std::function<void()> onClick) {
     Button btn;
     btn.Name(name);
@@ -14661,16 +16286,7 @@ static Button MakeMiniPlayerTrayIcon(bool isLight, const wchar_t* name, const wc
     btn.BorderThickness({0, 0, 0, 0});
     btn.VerticalAlignment(VerticalAlignment::Center);
 
-    TextBlock icon;
-    icon.Text(glyph);
-    icon.FontSize(14);
-    icon.FontFamily(Media::FontFamily(L"Segoe Fluent Icons"));
-    icon.Foreground(MakeBrush(isLight
-        ? winrt::Windows::UI::Color{0xCC, 0x10, 0x10, 0x10}
-        : winrt::Windows::UI::Color{0xCC, 0xFF, 0xFF, 0xFF}));
-    icon.HorizontalAlignment(HorizontalAlignment::Center);
-    icon.VerticalAlignment(VerticalAlignment::Center);
-    btn.Content(winrt::box_value(icon));
+    btn.Content(winrt::box_value(MakeMiniTrayIconContent(isLight, slot, glyph)));
 
     ToolTip tt;
     tt.Content(winrt::box_value(winrt::hstring(tooltip)));
@@ -14692,7 +16308,7 @@ static Button MakeMiniPlayerTrayIcon(bool isLight, const wchar_t* name, const wc
     RunWhenButtonReady(btn, [weakBtn, applyState]() {
         try {
             if (auto b = weakBtn.get()) {
-                SetupMediaButtonCommonStates(b);
+                SetupMiniPlayerButtonStates(b);
                 applyState(false);
             }
         } catch (...) { LOG_IGNORED_EXCEPTION(); }
@@ -14761,7 +16377,9 @@ static Grid BuildMiniPlayerIconTray(bool isLight, bool hasMedia) {
     row.Spacing(2);
 
     // Brings up the app that's playing, same as the "Open media app" action.
-    auto openApp = MakeMiniPlayerTrayIcon(isLight, L"FluentMediaMiniPlayerOpenAppButton", L"\uE8A7",
+    auto openApp = MakeMiniPlayerTrayIcon(isLight, L"FluentMediaMiniPlayerOpenAppButton",
+                                          MiniIconSlot::OpenApp,
+                                          MiniGlyphText(g_settings.miniPlayerGlyphOpenApp, L"\uE8A7"),
                                           Loc(L"Open media app"), []() { ExecuteMediaAction(L"open_app"); });
     openApp.IsEnabled(hasMedia);
     openApp.Opacity(hasMedia ? 1.0 : 0.35);
@@ -14770,12 +16388,14 @@ static Grid BuildMiniPlayerIconTray(bool isLight, bool hasMedia) {
     // Shows or hides the lyrics. The menu opens again at the same spot, sized for them.
     {
         const bool on = MiniLyricsShown();
-        auto lyricsBtn = MakeMiniPlayerTrayIcon(isLight, L"FluentMediaMiniPlayerLyricsButton", L"\uE8BD",
+        auto lyricsBtn = MakeMiniPlayerTrayIcon(isLight, L"FluentMediaMiniPlayerLyricsButton",
+                                                MiniIconSlot::Lyrics,
+                                                MiniGlyphText(g_settings.miniPlayerGlyphLyrics, L"\uE8BD"),
                                                 Loc(on ? L"Hide lyrics" : L"Show lyrics"), []() {
             g_miniLyricsToggle = !MiniLyricsShown();
             ReopenMiniPlayer();
         });
-        if (auto t = lyricsBtn.Content().try_as<TextBlock>()) t.Opacity(on ? 1.0 : 0.5);   // like shuffle: dim when off
+        SetMiniContentOpacity(lyricsBtn.Content(), on ? 1.0 : 0.5);   // like shuffle: dim when off
         row.Children().InsertAt(0, lyricsBtn);
     }
 
@@ -14783,19 +16403,24 @@ static Grid BuildMiniPlayerIconTray(bool isLight, bool hasMedia) {
     // the PC. Not with an audio device set, which listens to that device.
     if (g_settings.vizEnabled && TrimCopy(g_settings.vizAudioDevice).empty()) {
         auto weakBtn = std::make_shared<winrt::weak_ref<Button>>();
-        auto look = [](Button const& b) {
-            const bool app = g_settings.vizOnlyMediaApp;
-            if (auto t = b.Content().try_as<TextBlock>()) t.Text(app ? L"\uE8D6" : L"\uE767");   // a note, or a speaker
-            ToolTip tt;
-            tt.Content(winrt::box_value(winrt::hstring(Loc(app ? L"Visualizer: the app in the player. Click to listen to everything"
-                                                                : L"Visualizer: everything on the PC. Click to listen to the app only"))));
-            ToolTipService::SetToolTip(b, tt);
+        auto look = [isLight, weakBtn](bool app) {
+            if (auto b = weakBtn->get()) {
+                b.Content(winrt::box_value(MakeMiniTrayIconContent(isLight,
+                    app ? MiniIconSlot::VizApp : MiniIconSlot::VizAll,
+                    MiniGlyphText(app ? g_settings.miniPlayerGlyphVizApp : g_settings.miniPlayerGlyphVizAll,
+                                  app ? L"\uE8D6" : L"\uE767"))));   // a note, or a speaker
+                ToolTip tt;
+                tt.Content(winrt::box_value(winrt::hstring(Loc(app ? L"Visualizer: the app in the player. Click to listen to everything"
+                                                                    : L"Visualizer: everything on the PC. Click to listen to the app only"))));
+                ToolTipService::SetToolTip(b, tt);
+            }
         };
-        auto vizBtn = MakeMiniPlayerTrayIcon(isLight, L"FluentMediaMiniPlayerVizSourceButton", L"\uE8D6", L"", [weakBtn, look]() {
+        auto vizBtn = MakeMiniPlayerTrayIcon(isLight, L"FluentMediaMiniPlayerVizSourceButton",
+                                             MiniIconSlot::VizApp, L"", L"", [weakBtn, look]() {
             const bool app = !g_settings.vizOnlyMediaApp;
             g_settings.vizOnlyMediaApp = app;
             SaveSingleSetting(L"MainSettings.VisualizerFunctionsSettings.vizOnlyMediaApp", app ? L"1" : L"0");
-            if (auto b = weakBtn->get()) look(b);
+            look(app);
             // The capture picks the mode up when it starts: start it again, on the
             // taskbar's thread, which owns it.
             SpawnTrackedWorker([]() {
@@ -14809,12 +16434,14 @@ static Grid BuildMiniPlayerIconTray(bool isLight, bool hasMedia) {
             });
         });
         *weakBtn = winrt::make_weak(vizBtn);
-        look(vizBtn);
+        look(g_settings.vizOnlyMediaApp);
         row.Children().Append(vizBtn);
     }
 
     // The mod's own settings window, same as the context menu's Settings item.
-    row.Children().Append(MakeMiniPlayerTrayIcon(isLight, L"FluentMediaMiniPlayerSettingsButton", L"\uE713",
+    row.Children().Append(MakeMiniPlayerTrayIcon(isLight, L"FluentMediaMiniPlayerSettingsButton",
+                                                 MiniIconSlot::Settings,
+                                                 MiniGlyphText(g_settings.miniPlayerGlyphSettings, L"\uE713"),
                                                  Loc(L"Settings"), []() { ShowXamlSettingsWindow(); }));
 
     bar.Children().Append(row);
@@ -14911,7 +16538,8 @@ static Grid BuildMiniPlayerVisualizer() {
     strip.Margin({4, 0, 4, 12});
     strip.ColumnSpacing(3);
     auto bars = std::make_shared<std::vector<winrt::Windows::UI::Xaml::Shapes::Rectangle>>();
-    const winrt::Windows::UI::Color color = g_cachedPaletteHash != 0 ? VizEnsureContrast(g_cachedAlbumPalette.primary) : MiniTitleColor();
+    const winrt::Windows::UI::Color color = MiniPlayerAccentActive() ? VizEnsureContrast(MiniPlayerAccentKey())
+        : g_cachedPaletteHash != 0 ? VizEnsureContrast(g_cachedAlbumPalette.primary) : MiniTitleColor();
     for (int i = 0; i < BARS; i++) {
         ColumnDefinition col; col.Width({1.0, GridUnitType::Star});
         strip.ColumnDefinitions().Append(col);
@@ -15329,15 +16957,22 @@ COLD_UNOPTIMIZED static Grid BuildMiniPlayerFlyoutContent() {
     const bool compact = g_settings.miniPlayerCompact || bar || card;
     // The lyrics button: tall layouts get the lyrics on their right, as tall as
     // the player; wide ones get them under.
-    const bool lyricsBeside = !compact && MiniLyricsShown();
-    const bool lyricsUnder = compact && MiniLyricsShown();
+    const bool lyricsBeside = !compact && MiniLyricsShown() && MiniPlayerPartEnabled(L"lyrics");
+    const bool lyricsUnder = compact && MiniLyricsShown() && MiniPlayerPartEnabled(L"lyrics");
     const double baseWidth = bar ? 660 : pill ? 440 : wave ? 460 : tile ? 440 : tileSmall ? 360 : poster ? 320 : coverMode ? 340 : 360;
     const double layoutWidth = lyricsBeside ? baseWidth + 380 : baseWidth;
     const double width = g_settings.miniPlayerWidth > 0 ? std::max(280.0, (double)g_settings.miniPlayerWidth) : layoutWidth;
     const Thickness cardPad = pill ? Thickness{ 16, 14, 28, 14 } : tileSmall ? Thickness{ 12, 12, 14, 12 } : Thickness{ 16, 16, 18, 16 };
     outer.MinWidth(width);
     outer.MaxWidth(width);
-    if (!compact) outer.MinHeight(400);
+    if (g_settings.miniPlayerHeight > 0) {
+        const double h = (double)std::clamp(g_settings.miniPlayerHeight, 120, 1200);
+        outer.Height(h);
+        outer.MinHeight(h);
+        outer.MaxHeight(h);
+    } else if (!compact) {
+        outer.MinHeight(400);
+    }
 
     bool isPlaying = false;
     bool hasMedia = false;
@@ -15364,7 +16999,8 @@ COLD_UNOPTIMIZED static Grid BuildMiniPlayerFlyoutContent() {
     bg.Name(L"FluentMediaMiniPlayerCard");
     bg.CornerRadius({MiniPlayerCornerRadius(), MiniPlayerCornerRadius(), MiniPlayerCornerRadius(), MiniPlayerCornerRadius()});
     bg.Padding({16, 16, 16, 0});
-    bg.Margin({13, 13, 13, 13});
+    bg.Margin({(double)std::max(0, g_settings.miniPlayerOuterMargin), (double)std::max(0, g_settings.miniPlayerOuterMargin),
+               (double)std::max(0, g_settings.miniPlayerOuterMargin), (double)std::max(0, g_settings.miniPlayerOuterMargin)});
 
     bool isLight = IsSystemLightTheme();
 
@@ -15396,6 +17032,7 @@ COLD_UNOPTIMIZED static Grid BuildMiniPlayerFlyoutContent() {
     content.Name(L"FluentMediaMiniPlayerContent");
     content.Orientation(Orientation::Vertical);
     content.HorizontalAlignment(HorizontalAlignment::Stretch);
+    content.Spacing((double)std::max(0, g_settings.miniPlayerSpacing));
 
     auto wrapDebugBorder = [](FrameworkElement const& elem, winrt::Windows::UI::Color color) -> FrameworkElement {
         if (!g_settings.showMiniPlayerBorder) return elem;
@@ -15439,7 +17076,8 @@ COLD_UNOPTIMIZED static Grid BuildMiniPlayerFlyoutContent() {
     // The cover fills the popup's width as a square; in the compact layout it's
     // a small square next to the title.
     artBorder.HorizontalAlignment(compact ? HorizontalAlignment::Left : HorizontalAlignment::Stretch);
-    const double artSize = pill ? 72 : tile ? 112 : tileSmall ? 64 : card ? 112 : bar ? 56 : compact ? 72 : 300;
+    const double layoutArtSize = pill ? 72 : tile ? 112 : tileSmall ? 64 : card ? 112 : bar ? 56 : compact ? 72 : 300;
+    const double artSize = g_settings.miniPlayerArtSize > 0 ? (double)g_settings.miniPlayerArtSize : layoutArtSize;
     if (compact) artBorder.Width(artSize);
     artBorder.Height(artSize);
     artBorder.SizeChanged([](winrt::Windows::Foundation::IInspectable const& sender, SizeChangedEventArgs const& e) {
@@ -15482,7 +17120,10 @@ COLD_UNOPTIMIZED static Grid BuildMiniPlayerFlyoutContent() {
 
     Controls::Image artImage;
     artImage.Name(L"FluentMediaMiniPlayerArtImage");
-    artImage.Stretch(Stretch::UniformToFill);
+    const std::wstring artStretch = g_settings.miniPlayerArtStretch;
+    artImage.Stretch(artStretch == L"uniform" ? Stretch::Uniform
+        : artStretch == L"fill" ? Stretch::Fill
+        : artStretch == L"none" ? Stretch::None : Stretch::UniformToFill);
     artImage.HorizontalAlignment(HorizontalAlignment::Center);
     artImage.VerticalAlignment(VerticalAlignment::Center);
     artImage.Visibility(Visibility::Collapsed);
@@ -15492,7 +17133,26 @@ COLD_UNOPTIMIZED static Grid BuildMiniPlayerFlyoutContent() {
     }
     artInnerGrid.Children().Append(artImage);
     artBorder.Child(artInnerGrid);
-    if (thumbBytes.empty() && g_settings.miniPlayerHideEmptyArt) artBorder.Visibility(Visibility::Collapsed);
+    if ((thumbBytes.empty() && g_settings.miniPlayerHideEmptyArt) ||
+        !g_settings.miniPlayerShowCover || !MiniPlayerPartEnabled(L"art"))
+        artBorder.Visibility(Visibility::Collapsed);
+    if (g_settings.miniPlayerArtSpin) {
+        try {
+            RotateTransform turn;
+            artInnerGrid.RenderTransformOrigin({0.5f, 0.5f});
+            artInnerGrid.RenderTransform(turn);
+            Storyboard spin;
+            DoubleAnimation angle;
+            angle.From(0.0);
+            angle.To(360.0);
+            angle.Duration(DurationHelper::FromTimeSpan(std::chrono::milliseconds(8000)));
+            angle.RepeatBehavior(RepeatBehaviorHelper::Forever());
+            Storyboard::SetTarget(angle, turn);
+            Storyboard::SetTargetProperty(angle, L"Angle");
+            spin.Children().Append(angle);
+            KeepPlayingAnimation(spin, artBorder);
+        } catch (...) { LOG_IGNORED_EXCEPTION(); }
+    }
     if (!compact) content.Children().Append(artBorder);
 
     TextBlock titleBlock;
@@ -15516,6 +17176,8 @@ COLD_UNOPTIMIZED static Grid BuildMiniPlayerFlyoutContent() {
         }
         titleBlock.Text(winrt::hstring(displayTitle));
     }
+    if (g_settings.miniPlayerTitleWeight != L"auto") titleBlock.FontWeight(MiniPlayerTitleWeight());
+    ApplyMiniPlayerTextStyle(titleBlock, true);
     // A long title scrolls to its end and back, like on the taskbar ("Scroll the
     // title", its speed and pause), on the compositor: nothing ticks while the
     // menu is open. A title that fits sits still, centered where the layout
@@ -15592,6 +17254,7 @@ COLD_UNOPTIMIZED static Grid BuildMiniPlayerFlyoutContent() {
     artistBlock.Foreground(MiniArtistBrush());
     artistBlock.Margin({0, 0, 0, 5});
     artistBlock.Text(artist.empty() ? winrt::hstring(L" ") : winrt::hstring(artist));
+    ApplyMiniPlayerTextStyle(artistBlock, false);
     if (compact) {
         // Compact: the small cover on the left, title and artist beside it.
         Grid header;
@@ -15655,6 +17318,9 @@ COLD_UNOPTIMIZED static Grid BuildMiniPlayerFlyoutContent() {
         durationBlock.Foreground(MiniTitleBrush());
         durationBlock.MinWidth(30);
         g_miniPlayerDurationRef = durationBlock;
+        const auto seekTimeVisibility = g_settings.miniPlayerShowSeekTimes ? Visibility::Visible : Visibility::Collapsed;
+        elapsedBlock.Visibility(seekTimeVisibility);
+        durationBlock.Visibility(seekTimeVisibility);
 
         double initDurSec = (double)initDuration / 10000000.0;
         double initPosSec = (double)initPos      / 10000000.0;
@@ -15716,9 +17382,12 @@ COLD_UNOPTIMIZED static Grid BuildMiniPlayerFlyoutContent() {
                     auto slider = sender.template try_as<FrameworkElement>();
                     if (!slider) return;
                     double w = slider.ActualWidth();
-                    if (auto track = FindChildByName(slider, L"HorizontalTrackRect"))
+                    double h = slider.ActualHeight();
+                    if (auto track = FindChildByName(slider, L"HorizontalTrackRect")) {
                         if (track.ActualWidth() > 1.0) w = track.ActualWidth();
-                    SetMiniSeekTrackWidth(w);
+                        if (track.ActualHeight() > 1.0) h = track.ActualHeight();
+                    }
+                    SetMiniSeekTrackWidth(w, h);
                 } catch (...) { LOG_IGNORED_EXCEPTION(); }
             });
             seekSlider.ValueChanged([](auto const&, auto const&) { UpdateMiniSeekThumb(); });
@@ -15758,8 +17427,13 @@ COLD_UNOPTIMIZED static Grid BuildMiniPlayerFlyoutContent() {
                                 brd.Background(thumbBrushes[0]);
                         }
                     }
-                    if (auto track = FindChildByName(slider, L"HorizontalTrackRect"))
-                        SetMiniSeekTrackWidth(track.ActualWidth() > 1.0 ? track.ActualWidth() : slider.ActualWidth());
+                    if (auto track = FindChildByName(slider, L"HorizontalTrackRect")) {
+                        const double tw = track.ActualWidth() > 1.0 ? track.ActualWidth() : slider.ActualWidth();
+                        const double th = track.ActualHeight() > 1.0 ? track.ActualHeight() : slider.ActualHeight();
+                        SetMiniSeekTrackWidth(tw, th);
+                    } else {
+                        SetMiniSeekTrackWidth(slider.ActualWidth(), slider.ActualHeight());
+                    }
 
                     // Also rewrite the fill/thumb values in CommonStates, in case the template
                     // hardcodes them. 1 = fill, 2 = thumb, 0 = other.
@@ -15837,13 +17511,23 @@ COLD_UNOPTIMIZED static Grid BuildMiniPlayerFlyoutContent() {
         seekRow.Children().Append(durationBlock);
         // "Seek bar as visualizer": bars in the slider's place. The slider stays,
         // hidden, so the time labels keep updating as before.
+        UIElement seekBarsEl{ nullptr };
         if (g_settings.miniPlayerSeekViz || g_settings.miniPlayerWave) {   // Wave is its waveform
             if (auto bars = BuildMiniSeekVisualizer(g_settings.miniPlayerWave ? 56.0 : 26.0)) {
                 seekSlider.Visibility(Visibility::Collapsed);
                 Grid::SetColumn(bars, 1);
                 seekRow.Children().Append(bars);
+                seekBarsEl = bars;
             }
         }
+        const double seekOpacity = std::clamp(g_settings.miniPlayerSeekOpacity, 0, 100) / 100.0;
+        if (seekOpacity < 0.999) {
+            seekSlider.Opacity(seekSlider.Opacity() * seekOpacity);
+            if (auto barsFe = seekBarsEl.try_as<FrameworkElement>())
+                barsFe.Opacity(barsFe.Opacity() * seekOpacity);
+        }
+        if (!g_settings.miniPlayerShowSeekBar || !MiniPlayerPartEnabled(L"seek"))
+            seekRow.Visibility(Visibility::Collapsed);
 
         // The wheel over the seek bar skips 5 seconds (GitHub #121).
         seekSlider.AddHandler(UIElement::PointerWheelChangedEvent(), winrt::box_value(
@@ -15932,34 +17616,26 @@ COLD_UNOPTIMIZED static Grid BuildMiniPlayerFlyoutContent() {
         Button btn;
         btn.Name(btnName);
         // Poster's five, play's circle included, fill its width with room to hover.
-        btn.Width(tileSmall ? 34 : bar || card || poster ? 40 : 48);
-        btn.Height(tileSmall ? 34 : bar || card || poster ? 40 : 48);
+        const double layoutBtn = tileSmall ? 34 : bar || card || poster ? 40 : 48;
+        const double btnSize = g_settings.miniPlayerButtonSize > 0 ? (double)g_settings.miniPlayerButtonSize : layoutBtn;
+        btn.Width(btnSize);
+        btn.Height(btnSize);
         btn.Padding({1,1,1,1});
-        btn.CornerRadius({4,4,4,4});
+        const int btnRadius = g_settings.miniPlayerButtonCornerRadius;
+        btn.CornerRadius({(double)(btnRadius >= 0 ? btnRadius : 4), (double)(btnRadius >= 0 ? btnRadius : 4),
+                          (double)(btnRadius >= 0 ? btnRadius : 4), (double)(btnRadius >= 0 ? btnRadius : 4)});
         btn.BorderThickness({0,0,0,0});
         btn.VerticalAlignment(VerticalAlignment::Center);
         btn.HorizontalAlignment(HorizontalAlignment::Center);
 
-        // The menu's own icon style ("Same as Media Buttons" by default).
-        IconStyle miniIconStyle = MiniPlayerIconStyle();
-        const wchar_t* glyph = GetGlyphWithStyle(cmd, miniIconStyle, playing);
-        bool useFluentIcons = IsFluentIconStyle(miniIconStyle);
-
-        TextBlock iconText;
-        iconText.Name(winrt::hstring(std::wstring(btnName) + L"Icon"));
-        iconText.Text(winrt::hstring(glyph));
-        iconText.FontSize(16);
-        try {
-            iconText.FontFamily(Media::FontFamily(useFluentIcons ? L"Segoe Fluent Icons" : L"Segoe MDL2 Assets"));
-        } catch (...) {
-            try { iconText.FontFamily(Media::FontFamily(L"Segoe MDL2 Assets")); } catch (...) { LOG_IGNORED_EXCEPTION(); }
-        }
-        iconText.Foreground(ButtonBrush());
-        iconText.HorizontalAlignment(HorizontalAlignment::Center);
-        iconText.VerticalAlignment(VerticalAlignment::Center);
-        if (cmd == MediaCommand::Shuffle) iconText.Opacity(g_shuffleEnabled.load() ? 1.0 : 0.40);
-        if (cmd == MediaCommand::Repeat) iconText.Opacity(g_repeatMode.load() != RepeatMode::Off ? 1.0 : 0.40);
-        btn.Content(winrt::box_value(iconText));
+        // Uploaded image icon when one's assigned, else the glyph (the menu's
+        // icon style plus the per-button override). State opacity goes on the
+        // element either way.
+        const double iconPx = g_settings.miniPlayerButtonIconSize > 0 ? (double)g_settings.miniPlayerButtonIconSize : 16;
+        auto iconEl = MiniTransportIconElement(btnName, cmd, playing, iconPx);
+        if (cmd == MediaCommand::Shuffle) iconEl.Opacity(g_shuffleEnabled.load() ? 1.0 : 0.40);
+        if (cmd == MediaCommand::Repeat) iconEl.Opacity(g_repeatMode.load() != RepeatMode::Off ? 1.0 : 0.40);
+        btn.Content(winrt::box_value(iconEl));
 
         if (executeCommand) {
             btn.Click([cmd](auto const&, auto const&) {
@@ -15989,10 +17665,10 @@ COLD_UNOPTIMIZED static Grid BuildMiniPlayerFlyoutContent() {
             applyState(false);
         };
 
-        RunWhenButtonReady(btn, [weakBtn, applyState]() {
+        RunWhenButtonReady(btn, [weakBtn, applyState, cmd]() {
             try {
                 if (auto b = weakBtn.get()) {
-                    SetupMediaButtonCommonStates(b);
+                    SetupMiniPlayerButtonStates(b, cmd == MediaCommand::PlayPause);
                     applyState(false);
                 }
             } catch (...) { LOG_IGNORED_EXCEPTION(); }
@@ -16065,11 +17741,10 @@ COLD_UNOPTIMIZED static Grid BuildMiniPlayerFlyoutContent() {
             }
             g_repeatMode.store(next);
             if (g_miniPlayerRepeatBtnRef) {
-                if (auto icon = g_miniPlayerRepeatBtnRef.Content().try_as<TextBlock>()) {
-                    // g_repeatMode already holds `next`, so this picks its icon.
-                    icon.Text(GetGlyphWithStyle(MediaCommand::Repeat, MiniPlayerIconStyle()));
-                    icon.Opacity(next != RepeatMode::Off ? 1.0 : 0.40);
-                }
+                // g_repeatMode already holds `next`, so this picks its icon.
+                SyncMiniTransportIcon(g_miniPlayerRepeatBtnRef, L"FluentMediaMiniPlayerRepeatButton",
+                                      MediaCommand::Repeat, false);
+                SetMiniContentOpacity(g_miniPlayerRepeatBtnRef.Content(), next != RepeatMode::Off ? 1.0 : 0.40);
             }
             SendMediaCommandAsync(cmd);
             DispatchMediaUpdate();
@@ -16173,8 +17848,63 @@ COLD_UNOPTIMIZED static Grid BuildMiniPlayerFlyoutContent() {
         }
     }
 
+    // Independent transport switches and order. Buttons a layout moved beside
+    // or onto the cover are still hidden by their own switches.
+    const bool controlsEnabled = g_settings.miniPlayerShowControls && MiniPlayerPartEnabled(L"controls");
+    shuffleBtn.Visibility(g_settings.miniPlayerShowShuffle ? Visibility::Visible : Visibility::Collapsed);
+    prevBtn.Visibility(g_settings.miniPlayerShowPrevious ? Visibility::Visible : Visibility::Collapsed);
+    playBtn.Visibility(g_settings.miniPlayerShowPlayPause ? Visibility::Visible : Visibility::Collapsed);
+    nextBtn.Visibility(g_settings.miniPlayerShowNext ? Visibility::Visible : Visibility::Collapsed);
+    repeatBtn.Visibility(g_settings.miniPlayerShowRepeat ? Visibility::Visible : Visibility::Collapsed);
+    controlsRow.Visibility(controlsEnabled ? Visibility::Visible : Visibility::Collapsed);
+    if (g_settings.miniPlayerButtonSpacing >= 0) controlsRow.Spacing((double)g_settings.miniPlayerButtonSpacing);
+    if (g_settings.miniPlayerControlsAlign == L"left") controlsRow.HorizontalAlignment(HorizontalAlignment::Left);
+    else if (g_settings.miniPlayerControlsAlign == L"right") controlsRow.HorizontalAlignment(HorizontalAlignment::Right);
+    else if (g_settings.miniPlayerControlsAlign == L"center") controlsRow.HorizontalAlignment(HorizontalAlignment::Center);
+    {
+        auto hostInRow = [&](Button const& btn) -> FrameworkElement {
+            for (DependencyObject cur = btn; cur; cur = VisualTreeHelper::GetParent(cur)) {
+                if (cur == controlsRow) return nullptr;
+                if (auto fe = VisualTreeHelper::GetParent(cur).try_as<FrameworkElement>())
+                    if (fe == controlsRow) return cur.try_as<FrameworkElement>();
+            }
+            return nullptr;
+        };
+        const std::pair<const wchar_t*, Button> orderMap[] = {
+            {L"shuffle", shuffleBtn}, {L"prev", prevBtn}, {L"play", playBtn},
+            {L"next", nextBtn}, {L"repeat", repeatBtn},
+        };
+        std::vector<UIElement> ordered;
+        std::vector<bool> used(5, false);
+        size_t pos = 0;
+        const std::wstring order = TrimCopy(g_settings.miniPlayerControlOrder);
+        while (pos <= order.size()) {
+            size_t end = order.find_first_of(L", \t", pos);
+            const std::wstring token = order.substr(pos, end == std::wstring::npos ? std::wstring::npos : end - pos);
+            for (size_t i = 0; i < 5; i++) {
+                if (token == orderMap[i].first && !used[i]) {
+                    used[i] = true;
+                    if (auto host = hostInRow(orderMap[i].second)) ordered.push_back(host);
+                }
+            }
+            if (end == std::wstring::npos) break;
+            pos = end + 1;
+        }
+        if (!ordered.empty()) {
+            std::vector<UIElement> all;
+            for (auto const& el : controlsRow.Children()) all.push_back(el);
+            controlsRow.Children().Clear();
+            for (auto const& el : ordered) controlsRow.Children().Append(el);
+            for (auto const& el : all) {
+                bool already = false;
+                for (auto const& kept : ordered) if (kept == el) { already = true; break; }
+                if (!already) controlsRow.Children().Append(el);
+            }
+        }
+    }
+
     content.Children().Append(wrapDebugBorder(controlsRow, {0xFF, 0x00, 0x00, 0xFF}));
-    if (g_settings.miniPlayerVisualizer && !bar && !card) {
+    if (g_settings.miniPlayerVisualizer && MiniPlayerPartEnabled(L"visualizer") && !bar && !card) {
         if (auto bars = BuildMiniPlayerVisualizer()) content.Children().Append(bars);
     }
 
@@ -16193,7 +17923,7 @@ COLD_UNOPTIMIZED static Grid BuildMiniPlayerFlyoutContent() {
         content.Children().Append(sep);
     }
 
-    if (!g_settings.hideMediaSessionsList) {
+    if (!g_settings.hideMediaSessionsList && MiniPlayerPartEnabled(L"sessions")) {
         StackPanel sessionList;
         sessionList.Name(L"FluentMediaMiniPlayerSessionList");
         sessionList.Orientation(Orientation::Vertical);
@@ -16397,6 +18127,98 @@ COLD_UNOPTIMIZED static Grid BuildMiniPlayerFlyoutContent() {
         content.Children().Append(BuildMiniLyricsPanel(200));
     }
 
+    // Card chrome last: every layout above picked its own padding, so the user
+    // padding is applied as a delta from the stock 16 and the bottom setting is
+    // added on top. Margins reaching past the card (sessions, tray) use this.
+    {
+        Thickness p = bg.Padding();
+        const double padDelta = (double)g_settings.miniPlayerPadding - 16.0;
+        bg.Padding({
+            std::max(0.0, p.Left + padDelta),
+            std::max(0.0, p.Top + padDelta),
+            std::max(0.0, p.Right + padDelta),
+            std::max(0.0, p.Bottom + padDelta + (double)std::max(0, g_settings.miniPlayerPaddingBottom))
+        });
+    }
+    const int cardBorder = std::clamp(g_settings.miniPlayerBorderThickness, 0, 8);
+    bg.BorderThickness({(double)cardBorder, (double)cardBorder, (double)cardBorder, (double)cardBorder});
+    if (!g_settings.miniPlayerBorderColor.empty()) {
+        bg.BorderBrush(ColorSettingBrush(g_settings.miniPlayerBorderColor,
+                                         OpacityByte(g_settings.miniPlayerBorderOpacity)));
+    }
+    if (g_settings.miniPlayerArtCornerRadius > 0) {
+        const double r = (double)g_settings.miniPlayerArtCornerRadius;
+        artBorder.CornerRadius({r, r, r, r});
+    }
+    if (!g_settings.miniPlayerArtBorder) {
+        artBorder.BorderThickness({0, 0, 0, 0});
+    } else if (!g_settings.showMiniPlayerBorder) {
+        artBorder.BorderThickness({(double)std::clamp(g_settings.miniPlayerArtBorderThickness, 0, 4),
+                                   (double)std::clamp(g_settings.miniPlayerArtBorderThickness, 0, 4),
+                                   (double)std::clamp(g_settings.miniPlayerArtBorderThickness, 0, 4),
+                                   (double)std::clamp(g_settings.miniPlayerArtBorderThickness, 0, 4)});
+        if (!g_settings.miniPlayerArtBorderColor.empty()) {
+            artBorder.BorderBrush(ColorSettingBrush(g_settings.miniPlayerArtBorderColor,
+                                                    OpacityByte(g_settings.miniPlayerArtBorderOpacity)));
+        } else {
+            artBorder.BorderBrush(MakeBrush(isLight
+                ? winrt::Windows::UI::Color{0x30, 0x00, 0x00, 0x00}
+                : winrt::Windows::UI::Color{0x30, 0xFF, 0xFF, 0xFF}));
+        }
+    }
+    artBorder.Opacity(std::clamp(g_settings.miniPlayerArtOpacity, 0, 100) / 100.0);
+
+    // Content alignment inside a fixed-height card. "Auto" keeps each layout's
+    // own alignment; the explicit choices move the whole stack.
+    if (g_settings.miniPlayerContentAlign == L"left") content.HorizontalAlignment(HorizontalAlignment::Left);
+    else if (g_settings.miniPlayerContentAlign == L"center") content.HorizontalAlignment(HorizontalAlignment::Center);
+    else if (g_settings.miniPlayerContentAlign == L"right") content.HorizontalAlignment(HorizontalAlignment::Right);
+    if (g_settings.miniPlayerContentVAlign == L"center") content.VerticalAlignment(VerticalAlignment::Center);
+    else if (g_settings.miniPlayerContentVAlign == L"bottom") content.VerticalAlignment(VerticalAlignment::Bottom);
+    else content.VerticalAlignment(VerticalAlignment::Top);
+
+    // Part order for the tall layouts. Compact/Bar/Card have their own fixed
+    // rearrangements; here the direct children still are the parts.
+    if (!compact && !bar && !card) {
+        auto partKey = [](UIElement const& el) -> std::wstring {
+            auto fe = el.try_as<FrameworkElement>();
+            if (!fe) return L"";
+            auto has = [&](const wchar_t* name) { return fe.Name() == name || FindChildByName(fe, name); };
+            if (has(L"FluentMediaMiniPlayerArtBorder") || has(L"FluentMediaMiniPlayerArtImage")) return L"art";
+            if (has(L"FluentMediaMiniPlayerTitleText") || has(L"FluentMediaMiniPlayerTitleView")) return L"title";
+            if (has(L"FluentMediaMiniPlayerArtistText")) return L"artist";
+            if (has(L"FluentMediaMiniPlayerSeekRow") || has(L"FluentMediaMiniPlayerSeekVisualizer")) return L"seek";
+            if (has(L"FluentMediaMiniPlayerControlsRow")) return L"controls";
+            if (has(L"FluentMediaMiniPlayerVisualizer")) return L"visualizer";
+            if (has(L"FluentMediaMiniPlayerSessionList") || has(L"FluentMediaMiniPlayerSessionScroll") ||
+                has(L"FluentMediaMiniPlayerSessionListSeparator")) return L"sessions";
+            if (has(L"FluentMediaMiniPlayerLyrics") || has(L"FluentMediaMiniPlayerLyricsSideRow")) return L"lyrics";
+            return L"";
+        };
+        std::vector<std::pair<std::wstring, UIElement>> parts;
+        for (auto const& el : content.Children()) parts.push_back({partKey(el), el});
+        std::vector<UIElement> ordered;
+        std::vector<bool> used(parts.size(), false);
+        const std::wstring order = TrimCopy(g_settings.miniPlayerPartOrder);
+        auto takeToken = [&](const std::wstring& token) {
+            for (size_t i = 0; i < parts.size(); i++) {
+                if (!used[i] && parts[i].first == token) { used[i] = true; ordered.push_back(parts[i].second); }
+            }
+        };
+        size_t pos = 0;
+        while (pos <= order.size()) {
+            size_t end = order.find_first_of(L", \t", pos);
+            takeToken(order.substr(pos, end == std::wstring::npos ? std::wstring::npos : end - pos));
+            if (end == std::wstring::npos) break;
+            pos = end + 1;
+        }
+        for (size_t i = 0; i < parts.size(); i++) if (!used[i]) ordered.push_back(parts[i].second);
+        if (!ordered.empty()) {
+            content.Children().Clear();
+            for (auto const& el : ordered) content.Children().Append(el);
+        }
+    }
+
     Grid innerGrid;
     innerGrid.Name(L"FluentMediaMiniPlayerInnerGrid");
     innerGrid.VerticalAlignment(VerticalAlignment::Stretch);
@@ -16409,7 +18231,6 @@ COLD_UNOPTIMIZED static Grid BuildMiniPlayerFlyoutContent() {
         innerGrid.RowDefinitions().Append(rowIconTray);
     }
 
-    content.VerticalAlignment(VerticalAlignment::Top);
     Grid::SetRow(content, 0);
 
     // With the icon tray, acrylic stops above it (top corners rounded); the other
@@ -16473,6 +18294,27 @@ COLD_UNOPTIMIZED static Grid BuildMiniPlayerFlyoutContent() {
         CompositeTransform transform;
         transform.TranslateY(0.0);
         outer.RenderTransform(transform);
+        const double hoverScale = std::clamp(g_settings.miniPlayerHoverScale, 100, 115) / 100.0;
+        if (hoverScale > 1.001) {
+            outer.RenderTransformOrigin({0.5f, 0.5f});
+            auto animateScale = [outer](double to) {
+                try {
+                    Storyboard sb;
+                    for (PCWSTR prop : { L"(UIElement.RenderTransform).(CompositeTransform.ScaleX)",
+                                         L"(UIElement.RenderTransform).(CompositeTransform.ScaleY)" }) {
+                        DoubleAnimation a;
+                        a.To(to);
+                        a.Duration(DurationHelper::FromTimeSpan(AnimMs(140)));
+                        Storyboard::SetTarget(a, outer);
+                        Storyboard::SetTargetProperty(a, prop);
+                        sb.Children().Append(a);
+                    }
+                    sb.Begin();
+                } catch (...) { LOG_IGNORED_EXCEPTION(); }
+            };
+            outer.PointerEntered([animateScale, hoverScale](auto const&, auto const&) { animateScale(hoverScale); });
+            outer.PointerExited([animateScale](auto const&, auto const&) { animateScale(1.0); });
+        }
     } catch (...) { LOG_IGNORED_EXCEPTION(); }
 
     g_miniPlayerArtRef       = artImage;
@@ -16627,7 +18469,15 @@ static bool ComputeScreenPlacementAnchor(FrameworkElement const& rootContent,
     return true;
 }
 
-static void ShowMiniPlayerFlyout(FrameworkElement const& target) {
+// "Hide mini player when nothing is playing": paused or stopped both count.
+static bool MiniPlayerNotPlaying() {
+    if (!g_settings.miniPlayerHideWhenNotPlaying) return false;
+    bool playing = false;
+    { std::lock_guard<std::mutex> lk(g_mediaMtx); playing = g_media.isPlaying; }
+    return !playing;
+}
+
+static void ShowMiniPlayerFlyout(FrameworkElement const& target, bool trayInvoke) {
     if (!target || g_unloading) return;
     try {
 
@@ -16637,10 +18487,24 @@ static void ShowMiniPlayerFlyout(FrameworkElement const& target) {
             return;
         }
 
+        // The mode keeps the menu closed while nothing plays — unless the
+        // idle tray icon asked for it explicitly.
+        if (!trayInvoke && MiniPlayerNotPlaying()) return;
+        g_miniPlayerTrayInvoke.store(trayInvoke);
+
         g_miniPlayerHostWnd = TaskbarWndForElement(target);
         g_miniPlayerOpenedFrom = winrt::make_weak(target);
         Flyout flyout;
         Grid content = BuildMiniPlayerFlyoutContent();
+
+        // And an open one closes itself the moment playback stops or pauses —
+        // unless it was opened from the idle tray icon on purpose.
+        RunWhileShown(content, 500, [] {
+            if (!g_miniPlayerTrayInvoke.load() && MiniPlayerNotPlaying() && g_miniPlayerFlyoutOpen && g_miniPlayerFlyout) {
+                g_miniPlayerExplicitCloseRequested.store(true);
+                g_miniPlayerFlyout.Hide();
+            }
+        });
 
         Grid clipHost;
         clipHost.HorizontalAlignment(HorizontalAlignment::Stretch);
@@ -16807,7 +18671,12 @@ static void ShowMiniPlayerFlyout(FrameworkElement const& target) {
 
             bool explicitClose = g_miniPlayerExplicitCloseRequested.exchange(false);
 
-            if (g_settings.keepMiniPlayerOpen && !explicitClose) {
+            // Closing behavior: "auto" follows keepMiniPlayerOpen; the two
+            // explicit modes pin it either way.
+            bool keepOpen = g_settings.keepMiniPlayerOpen;
+            if (g_settings.miniPlayerDismissMode == L"outside_click") keepOpen = false;
+            else if (g_settings.miniPlayerDismissMode == L"mini_player_only") keepOpen = true;
+            if (keepOpen && !explicitClose) {
                 e.Cancel(true);
                 return;
             }
@@ -16880,6 +18749,7 @@ static void ShowMiniPlayerFlyout(FrameworkElement const& target) {
 
         g_miniFlyoutClosedToken = flyout.Closed([](auto const&, auto const&) {
             g_miniPlayerFlyoutOpen = false;
+            g_miniPlayerTrayInvoke.store(false);
             g_miniPlayerSeekDragging.store(false);
             g_miniPlayerClosingAnimStarted.store(false);
             g_miniSessionHoveredIndex.store(-1);
@@ -17018,6 +18888,141 @@ static void ShowMiniPlayerFlyout(FrameworkElement const& target) {
         Wh_Log(L"ShowMiniPlayerFlyout: Exception in main try block");
     }
 }
+
+// ---------------------------------------------------------------------------
+// Idle tray icon
+//
+// With "Hide player when nothing is playing" on, the collapsed taskbar player
+// leaves a small icon in the tray overflow (the chevron next to the clock) so
+// the mini player is still one click away. Clicking it opens the flyout even
+// though nothing is playing — an explicit ask, so it isn't auto-closed.
+// ---------------------------------------------------------------------------
+static constexpr UINT WM_TFMP_IDLE_TRAY = WM_APP + 0x500;
+static const GUID kIdleTrayGuid = { 0x7d4f2a91, 0x3c5e, 0x4b6d, { 0x8e, 0x2f, 0x1a, 0x3b, 0x4c, 0x5d, 0x6e, 0x7f } };
+
+static HWND   g_idleTrayWnd    = nullptr;
+static HANDLE g_idleTrayThread = nullptr;
+static HANDLE g_idleTrayReady  = nullptr;
+static HICON  g_idleTrayIcon   = nullptr;
+static std::atomic<bool> g_idleTrayAdded{false};
+
+static void OpenMiniPlayerFromIdleTray();
+
+static LRESULT CALLBACK IdleTrayWndProc(HWND hWnd, UINT msg, WPARAM wp, LPARAM lp) {
+    if (msg == WM_TFMP_IDLE_TRAY) {
+        if (lp == WM_LBUTTONUP || lp == WM_RBUTTONUP || lp == NIN_SELECT || lp == NIN_KEYSELECT) {
+            if (HWND tb = g_taskbarWnd; tb && IsWindow(tb))
+                RunFromWindowThread(tb, [](void*) { OpenMiniPlayerFromIdleTray(); }, nullptr);
+        }
+        return 0;
+    }
+    if (msg == WM_CLOSE)  { DestroyWindow(hWnd); return 0; }
+    if (msg == WM_DESTROY) { PostQuitMessage(0); return 0; }
+    return DefWindowProcW(hWnd, msg, wp, lp);
+}
+
+static DWORD WINAPI IdleTrayThreadProc(void*) {
+    HMODULE self = nullptr;
+    GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
+                       reinterpret_cast<LPCWSTR>(&IdleTrayWndProc), &self);
+    wchar_t cls[64];
+    swprintf_s(cls, L"TFMPIdleTrayWnd_%lu", GetCurrentProcessId());
+    WNDCLASSEXW wc{ sizeof(wc) };
+    wc.lpfnWndProc = IdleTrayWndProc;
+    wc.hInstance = self;
+    wc.lpszClassName = cls;
+    if (!RegisterClassExW(&wc) && GetLastError() != ERROR_CLASS_ALREADY_EXISTS) return 0;
+    // A hidden tool window: the shell's tray callback is a sent message, so it
+    // never needs to be seen.
+    g_idleTrayWnd = CreateWindowExW(WS_EX_TOOLWINDOW, cls, L"", WS_OVERLAPPED,
+                                    0, 0, 0, 0, nullptr, nullptr, self, nullptr);
+    if (!g_idleTrayWnd) return 0;
+    // Group the icon under the mod's identity where the shell looks for it.
+    {
+        winrt::com_ptr<IPropertyStore> ps;
+        if (SUCCEEDED(SHGetPropertyStoreForWindow(g_idleTrayWnd, IID_PPV_ARGS(ps.put())))) {
+            PROPVARIANT pv{}; pv.vt = VT_LPWSTR;
+            pv.pwszVal = const_cast<wchar_t*>(L"Salyts.TaskbarFluentMediaPlayer");
+            ps->SetValue(PKEY_AppUserModel_ID, pv);
+            ps->Commit();
+        }
+    }
+    SetEvent(g_idleTrayReady);
+    MSG msg{};
+    while (GetMessageW(&msg, nullptr, 0, 0) > 0) {
+        TranslateMessage(&msg);
+        DispatchMessageW(&msg);
+    }
+    g_idleTrayWnd = nullptr;
+    return 0;
+}
+
+static bool EnsureIdleTrayWindow() {
+    if (g_idleTrayWnd && IsWindow(g_idleTrayWnd)) return true;
+    if (!g_idleTrayThread) {
+        g_idleTrayReady = CreateEventW(nullptr, TRUE, FALSE, nullptr);
+        g_idleTrayThread = CreateThread(nullptr, 0, IdleTrayThreadProc, nullptr, 0, nullptr);
+        if (!g_idleTrayThread) {
+            CloseHandle(g_idleTrayReady); g_idleTrayReady = nullptr;
+            return false;
+        }
+    }
+    return WaitForSingleObject(g_idleTrayReady, 3000) == WAIT_OBJECT_0 &&
+           g_idleTrayWnd && IsWindow(g_idleTrayWnd);
+}
+
+static void SyncIdleTrayIcon(bool show) {
+    if (show == g_idleTrayAdded.load()) return;
+    if (!EnsureIdleTrayWindow()) return;
+    NOTIFYICONDATAW nid{ sizeof(nid) };
+    nid.hWnd = g_idleTrayWnd;
+    nid.uID = 1;
+    nid.uFlags = NIF_MESSAGE | NIF_TIP | NIF_SHOWTIP | NIF_GUID;
+    nid.uCallbackMessage = WM_TFMP_IDLE_TRAY;
+    nid.guidItem = kIdleTrayGuid;
+    wcscpy_s(nid.szTip, L"Taskbar Fluent Media Player — click for the mini player");
+    if (show) {
+        if (!g_idleTrayIcon)
+            g_idleTrayIcon = CreateFluentGlyphIcon(L"\uE768", 16, RGB(255, 255, 255));
+        if (!g_idleTrayIcon) return;
+        nid.uFlags |= NIF_ICON;
+        nid.hIcon = g_idleTrayIcon;
+        if (Shell_NotifyIconW(NIM_ADD, &nid)) {
+            g_idleTrayAdded.store(true);
+            Wh_Log(L"Idle tray icon added");
+        }
+    } else {
+        Shell_NotifyIconW(NIM_DELETE, &nid);
+        g_idleTrayAdded.store(false);
+    }
+}
+
+// The icon was clicked: runs on the taskbar's thread. Toggles the flyout like
+// the player button does, anchored to the clock while the player is collapsed.
+static void OpenMiniPlayerFromIdleTray() {
+    if (g_unloading || !g_settings.miniPlayerEnabled) return;
+    if (g_miniPlayerFlyoutOpen && g_miniPlayerFlyout) {
+        g_miniPlayerExplicitCloseRequested.store(true);
+        g_miniPlayerFlyout.Hide();
+        return;
+    }
+    FrameworkElement target{ nullptr };
+    const bool playerVisible = g_playerGrid && g_playerGrid.Visibility() == Visibility::Visible;
+    if (playerVisible) {
+        target = g_playerGrid;
+    } else if (HWND tb = g_taskbarWnd; tb && IsWindow(tb)) {
+        if (auto xr = Taskbar::GetTaskbarXamlRoot(tb)) {
+            if (auto content = xr.Content().try_as<FrameworkElement>()) {
+                for (const wchar_t* name : { L"ClockButton", L"NotificationCenterButton", L"ShowDesktopButton" }) {
+                    if (auto el = FindChildByName(content, name)) { target = el; break; }
+                }
+                if (!target) target = content;
+            }
+        }
+    }
+    if (target) ShowMiniPlayerFlyout(target, true);
+}
+
 // Closes the open mini player and opens it again where it was, built anew
 // (the lyrics button). It waits for the close to finish first.
 static void ReopenMiniPlayer() {
@@ -19417,6 +21422,28 @@ static bool WeatherIdleNow() {
     return false;
 }
 
+// "Hide mini player when nothing is playing" also hides the taskbar player
+// itself. A short grace keeps a track skip from flickering it.
+static std::atomic<ULONGLONG> g_lastPlayingTick{0};
+static bool MiniPlayerTaskbarIdle() {
+    bool idle = false;
+    // The collapsed player is only reachable through the mini player, so the
+    // mode needs it enabled — otherwise there'd be no way back.
+    if (g_settings.miniPlayerHideWhenNotPlaying && g_settings.miniPlayerEnabled) {
+        bool playing = false;
+        { std::lock_guard<std::mutex> lk(g_mediaMtx); playing = g_media.isPlaying; }
+        const ULONGLONG now = GetTickCount64();
+        if (playing) {
+            g_lastPlayingTick.store(now);
+        } else {
+            const ULONGLONG last = g_lastPlayingTick.load();
+            idle = !last || now - last >= 1500;
+        }
+    }
+    SyncIdleTrayIcon(idle);
+    return idle;
+}
+
 static void UpdateVisibility() {
     if (!HasAnyPlayerUi() || g_unloading || g_applyingSettings) return;
 
@@ -19479,7 +21506,8 @@ static void UpdateVisibility() {
     const bool clockSwap = g_settings.clockWidgetEnabled && g_settings.clockWidgetReplacesPlayer && weatherIdle && !fullscreenHide;
 
     // Detached parts follow `hide`; `hidePlayer` also collapses an empty main bar.
-    bool hidePlayer = hide || (idleHide && WidgetsSwapActive()) || !PlayerHasInlineContent() || weatherSwap || clockSwap;
+    bool hidePlayer = hide || (idleHide && WidgetsSwapActive()) || !PlayerHasInlineContent() || weatherSwap || clockSwap ||
+                      MiniPlayerTaskbarIdle();
 
     Wh_Log(L"UpdateVisibility: Final decision - hide=%d hidePlayer=%d", hide, hidePlayer);
 
@@ -21269,7 +23297,9 @@ static void RemovePlayerGrid() {
         g_miniPlayerFlyout = nullptr;
         g_miniPlayerFlyoutOpen = false;
         g_miniPlayerSeekDragging.store(false);
+        g_miniPlayerTrayInvoke.store(false);
     } catch (...) { LOG_IGNORED_EXCEPTION(); }
+    SyncIdleTrayIcon(false);   // the collapsed player is gone: no idle icon
 
     try {
         DetachTrackingMember(g_playerGrid);
@@ -24579,8 +26609,15 @@ static SettingRow RowColor(const std::wstring& label, const std::wstring& key, c
 }
 // Chainable: attach a muted description line / group section header to a row.
 static SettingRow WithDesc(SettingRow r, const std::wstring& desc) { r.description = desc; return r; }
-// Colors where blank is a real choice ("match the media buttons").
-static bool ColorAllowsEmpty(const std::wstring& key) { return key == L"ContextMenuSettings.contextMenuIconColor"; }
+// Colors where blank is a real choice ("match the media buttons", "the theme edge").
+static bool ColorAllowsEmpty(const std::wstring& key) {
+    return key == L"ContextMenuSettings.contextMenuIconColor" ||
+           key == L"PlayerMenuSettings.miniPlayerBorderColor" ||
+           key == L"PlayerMenuSettings.miniPlayerArtBorderColor" ||
+           key == L"PlayerMenuSettings.miniPlayerButtonColor" ||
+           key == L"PlayerMenuSettings.miniPlayerTitleColor" ||
+           key == L"PlayerMenuSettings.miniPlayerArtistColor";
+}
 // A color where blank is a real choice (see ColorAllowsEmpty).
 static SettingRow RowColorAllowEmpty(const std::wstring& label, const std::wstring& key) {
     CheckRowAgainstSettings(key, nullptr);
@@ -24975,7 +27012,14 @@ COLD_UNOPTIMIZED static SettingCategory BuildPlayerMenuCategory() {
                  L"Opens and closes the mini player menu. Needs Ctrl, Alt, Shift or Win with a key. Windows keeps some for itself, Win+W among them. Empty is off."),
         RowCombo(L"Placement mode", L"PlayerMenuSettings.placementMode", L"near",
                  { {L"near", L"Near the media player"}, {L"screen", L"Fixed on the screen"} }),
-        RowBool(L"Keep menu open on click-outside", L"PlayerMenuSettings.keepMiniPlayerOpen"),
+        RowCombo(L"Closing behavior", L"PlayerMenuSettings.miniPlayerDismissMode", L"auto",
+                 { {L"auto", L"Auto (follow the toggle below)"},
+                   {L"outside_click", L"Close on outside click"},
+                   {L"mini_player_only", L"Mini player button only"} }),
+        WithDesc(RowBool(L"Keep menu open on click-outside", L"PlayerMenuSettings.keepMiniPlayerOpen"),
+                 L"Used while Closing behavior is Auto."),
+        WithDesc(RowBool(L"Hide when nothing is playing", L"PlayerMenuSettings.miniPlayerHideWhenNotPlaying"),
+                 L"The taskbar player hides while paused or stopped — a small icon stays in the tray overflow to reopen the mini player — and the expanded player won't open."),
     };
 
     SettingCard nearCard;
@@ -25006,6 +27050,12 @@ COLD_UNOPTIMIZED static SettingCategory BuildPlayerMenuCategory() {
         RowBoolInverted(L"Show icon tray", L"PlayerMenuSettings.hideMiniPlayerIconTray"),
         WithDesc(RowBool(L"Hide the cover area without a cover", L"PlayerMenuSettings.miniPlayerHideEmptyArt"),
                  L"The cover's square folds away when a song has none."),
+        RowBool(L"Show cover art", L"PlayerMenuSettings.miniPlayerShowCover"),
+        RowBool(L"Show song title", L"PlayerMenuSettings.miniPlayerShowTitle"),
+        RowBool(L"Show artist", L"PlayerMenuSettings.miniPlayerShowArtist"),
+        RowBool(L"Show seek bar", L"PlayerMenuSettings.miniPlayerShowSeekBar"),
+        RowBool(L"Show seek times", L"PlayerMenuSettings.miniPlayerShowSeekTimes"),
+        RowBool(L"Show playback controls", L"PlayerMenuSettings.miniPlayerShowControls"),
         WithDesc(RowCombo(L"Mini player layout", L"PlayerMenuSettings.miniPlayerLayout", L"full",
                           { {L"full", L"Full"}, {L"poster", L"Poster"}, {L"cover", L"Cover"},
                             {L"compact", L"Compact"}, {L"tile", L"Tile"}, {L"tile_small", L"Small tile"},
@@ -25015,16 +27065,127 @@ COLD_UNOPTIMIZED static SettingCategory BuildPlayerMenuCategory() {
                  L"Bars that move with the music. The played part is in full color; drag it to seek."),
         WithDesc(RowBool(L"Visualizer in the mini player", L"PlayerMenuSettings.miniPlayerVisualizer"),
                  L"Bars under the buttons that move with the music."),
-        WithDesc(RowSlider(L"Menu shadow", L"PlayerMenuSettings.miniPlayerShadow", L"50", 0, 100),
-                 L"0 is none."),
-        WithDesc(RowSlider(L"Menu width", L"PlayerMenuSettings.miniPlayerWidth", L"0", 0, 800),
-                 L"0 keeps each layout's own width."),
-        WithDesc(RowBool(L"Seek bar knob", L"PlayerMenuSettings.miniPlayerSeekBarKnob"),
-                 L"The round handle on the seek bar. Off, the bar is a plain line."),
-        WithDesc(RowSlider(L"Seek bar thickness", L"PlayerMenuSettings.miniPlayerSeekBarThickness", L"0", 0, 10),
-                 L"0 is Windows' own."),
         WithDesc(RowBool(L"Bouncy opening", L"PlayerMenuSettings.miniPlayerBounce"),
                  L"Overshoots a little and settles as it opens."),
+    };
+
+    SettingCard layoutCard;
+    layoutCard.title = L"Layout & spacing";
+    layoutCard.rows = {
+        WithDesc(RowSlider(L"Menu height", L"PlayerMenuSettings.miniPlayerHeight", L"0", 0, 800),
+                 L"0 fits the content. A set height gives the card a fixed size; content stays aligned inside it."),
+        WithDesc(RowSlider(L"Menu padding", L"PlayerMenuSettings.miniPlayerPadding", L"16", 0, 80),
+                 L"Space inside the card on the left, right and top."),
+        RowSlider(L"Menu bottom padding", L"PlayerMenuSettings.miniPlayerPaddingBottom", L"0", 0, 80),
+        RowSlider(L"Part spacing", L"PlayerMenuSettings.miniPlayerSpacing", L"0", 0, 40),
+        RowCombo(L"Content alignment", L"PlayerMenuSettings.miniPlayerContentAlign", L"auto",
+                 { {L"auto", L"Auto"}, {L"left", L"Left"}, {L"center", L"Center"}, {L"right", L"Right"} }),
+        RowCombo(L"Content vertical alignment", L"PlayerMenuSettings.miniPlayerContentVAlign", L"top",
+                 { {L"top", L"Top"}, {L"center", L"Center"}, {L"bottom", L"Bottom"} }),
+        RowSlider(L"Card margin", L"PlayerMenuSettings.miniPlayerOuterMargin", L"13", 0, 60),
+        RowSlider(L"Card border thickness", L"PlayerMenuSettings.miniPlayerBorderThickness", L"1", 0, 8),
+        RowColorAlpha(L"Card border color", L"PlayerMenuSettings.miniPlayerBorderColor", L"",
+                      L"Card border opacity", L"PlayerMenuSettings.miniPlayerBorderOpacity", L"30"),
+        WithDesc(RowSlider(L"Grow on hover", L"PlayerMenuSettings.miniPlayerHoverScale", L"100", 100, 115),
+                 L"Scales the whole card while the pointer is over it. 100 is off."),
+        WithDesc(RowText(L"Part order", L"PlayerMenuSettings.miniPlayerPartOrder",
+                         L"art,title,artist,seek,controls,visualizer,sessions,lyrics"),
+                 L"Comma-separated order for the Full layout: art, title, artist, seek, controls, visualizer, sessions, lyrics. A missing part is hidden."),
+    };
+
+    SettingCard backdrop;
+    backdrop.title = L"Backdrop";
+    backdrop.rows = {
+        WithDesc(RowCombo(L"Menu background", L"PlayerMenuSettings.miniPlayerBackground", L"acrylic",
+                          { {L"acrylic", L"Acrylic"}, {L"glass", L"Glass"},
+                            {L"acrylic_thin", L"Acrylic Thin"}, {L"frosted", L"Frosted glass"},
+                            {L"solid", L"Solid color"}, {L"gradient", L"Color gradient"},
+                            {L"album_art", L"Album cover"}, {L"album_art_blur", L"Blurred album cover"},
+                            {L"album_gradient", L"Album colors gradient"},
+                            {L"mica", L"Mica"}, {L"mica_alt", L"Mica Alt"}, {L"none", L"Transparent"} }),
+                 L"Glass modes blur what's behind the popup; album modes follow the song and fall back to acrylic without a cover."),
+        RowColorAlpha(L"Menu background color", L"PlayerMenuSettings.miniPlayerBackgroundColor", L"242 242 242$36 36 36",
+                      L"Menu background opacity", L"PlayerMenuSettings.miniPlayerBackgroundOpacity"),
+        RowColor(L"Gradient end color", L"PlayerMenuSettings.miniPlayerBackgroundColor2", L"128 128 128"),
+        RowSlider(L"Gradient angle", L"PlayerMenuSettings.miniPlayerGradientAngle", L"45", 0, 360),
+        RowSlider(L"Gradient balance", L"PlayerMenuSettings.miniPlayerGradientBalance", L"50", 0, 100),
+        RowColorAlpha(L"Glass tint", L"PlayerMenuSettings.miniPlayerGlassTint", L"255 255 255$24 24 24",
+                      L"Glass tint opacity", L"PlayerMenuSettings.miniPlayerGlassTintOpacity", L"35"),
+        WithDesc(RowSlider(L"Glass frost strength", L"PlayerMenuSettings.miniPlayerGlassLuminosity", L"45", 0, 100),
+                 L"Higher values blur and lighten the backdrop more, like thicker acrylic."),
+        RowBool(L"Glass edge highlight", L"PlayerMenuSettings.miniPlayerGlassEdge"),
+        RowColorAlpha(L"Glass edge color", L"PlayerMenuSettings.miniPlayerGlassEdgeColor", L"255 255 255",
+                      L"Glass edge opacity", L"PlayerMenuSettings.miniPlayerGlassEdgeOpacity", L"60"),
+        WithDesc(RowSlider(L"Menu transparency", L"PlayerMenuSettings.miniPlayerMaterialTransparency", L"0", 0, 100),
+                 L"For Acrylic, Glass and Mica. 0 is Windows' own look."),
+        WithDesc(RowSlider(L"Album backdrop blur", L"PlayerMenuSettings.miniPlayerAlbumBlurRadius", L"24", 0, 50),
+                 L"0 keeps the cover sharp for \"Album cover\"; \"Blurred album cover\" always blurs a little."),
+        RowSlider(L"Album backdrop opacity", L"PlayerMenuSettings.miniPlayerAlbumArtOpacity", L"100", 0, 100),
+        RowColorAlpha(L"Backdrop dim color", L"PlayerMenuSettings.miniPlayerDimColor", L"0 0 0",
+                      L"Backdrop dim opacity", L"PlayerMenuSettings.miniPlayerDimOpacity", L"30"),
+        WithDesc(RowBool(L"Gradient backdrop dim", L"PlayerMenuSettings.miniPlayerDimGradient"),
+                 L"Fades the dim color from transparent at the top to full strength at the bottom."),
+    };
+
+    SettingCard coverCard;
+    coverCard.title = L"Cover art";
+    coverCard.rows = {
+        RowSlider(L"Cover size", L"PlayerMenuSettings.miniPlayerArtSize", L"0", 0, 600),
+        RowCombo(L"Cover fit", L"PlayerMenuSettings.miniPlayerArtStretch", L"uniform_to_fill",
+                 { {L"uniform_to_fill", L"Fill and crop"}, {L"uniform", L"Fit inside"},
+                   {L"fill", L"Stretch to fill"}, {L"none", L"Original size"} }),
+        RowSlider(L"Cover corner radius", L"PlayerMenuSettings.miniPlayerArtCornerRadius", L"0", 0, 120),
+        RowBool(L"Show cover border", L"PlayerMenuSettings.miniPlayerArtBorder"),
+        RowColorAlpha(L"Cover border color", L"PlayerMenuSettings.miniPlayerArtBorderColor", L"",
+                      L"Cover border opacity", L"PlayerMenuSettings.miniPlayerArtBorderOpacity", L"30"),
+        RowSlider(L"Cover border thickness", L"PlayerMenuSettings.miniPlayerArtBorderThickness", L"1", 0, 4),
+        RowSlider(L"Cover opacity", L"PlayerMenuSettings.miniPlayerArtOpacity", L"100", 0, 100),
+        RowBool(L"Spin cover art", L"PlayerMenuSettings.miniPlayerArtSpin"),
+    };
+
+    SettingCard textCard;
+    textCard.title = L"Song text";
+    textCard.rows = {
+        RowCombo(L"Text alignment", L"PlayerMenuSettings.miniPlayerTextAlign", L"auto",
+                 { {L"auto", L"Auto"}, {L"left", L"Left"}, {L"center", L"Center"}, {L"right", L"Right"} }),
+        RowSlider(L"Title font size", L"PlayerMenuSettings.miniPlayerTitleFontSize", L"0", 0, 48),
+        RowSlider(L"Artist font size", L"PlayerMenuSettings.miniPlayerArtistFontSize", L"0", 0, 40),
+        WithDesc(RowTextAllowEmpty(L"Custom font family", L"PlayerMenuSettings.miniPlayerFontFamily"),
+                 L"Optional, like Bahnschrift or Consolas. Empty is the player's own font."),
+        RowColorAlpha(L"Title color", L"PlayerMenuSettings.miniPlayerTitleColor", L"",
+                      L"Title opacity", L"PlayerMenuSettings.miniPlayerTitleOpacity", L"100"),
+        RowColorAlpha(L"Artist color", L"PlayerMenuSettings.miniPlayerArtistColor", L"",
+                      L"Artist opacity", L"PlayerMenuSettings.miniPlayerArtistOpacity", L"65"),
+        RowCombo(L"Title weight", L"PlayerMenuSettings.miniPlayerTitleWeight", L"auto",
+                 { {L"auto", L"Auto"}, {L"regular", L"Regular"},
+                   {L"semi_bold", L"Semi bold"}, {L"bold", L"Bold"} }),
+    };
+
+    SettingCard seekCard;
+    seekCard.title = L"Seek bar";
+    seekCard.rows = {
+        RowSlider(L"Seek bar opacity", L"PlayerMenuSettings.miniPlayerSeekOpacity", L"100", 0, 100),
+    };
+
+    SettingCard controlsCard;
+    controlsCard.title = L"Playback controls";
+    controlsCard.rows = {
+        RowBool(L"Show shuffle button", L"PlayerMenuSettings.miniPlayerShowShuffle"),
+        RowBool(L"Show previous button", L"PlayerMenuSettings.miniPlayerShowPrevious"),
+        RowBool(L"Show play/pause button", L"PlayerMenuSettings.miniPlayerShowPlayPause"),
+        RowBool(L"Show next button", L"PlayerMenuSettings.miniPlayerShowNext"),
+        RowBool(L"Show repeat button", L"PlayerMenuSettings.miniPlayerShowRepeat"),
+        WithDesc(RowText(L"Playback button order", L"PlayerMenuSettings.miniPlayerControlOrder",
+                         L"shuffle,prev,play,next,repeat"),
+                 L"Comma-separated: shuffle, prev, play, next, repeat."),
+        RowSlider(L"Button size", L"PlayerMenuSettings.miniPlayerButtonSize", L"0", 0, 72),
+        RowSlider(L"Button icon size", L"PlayerMenuSettings.miniPlayerButtonIconSize", L"0", 0, 32),
+        RowSlider(L"Button spacing", L"PlayerMenuSettings.miniPlayerButtonSpacing", L"-1", -1, 24),
+        RowSlider(L"Button corner radius", L"PlayerMenuSettings.miniPlayerButtonCornerRadius", L"-1", -1, 24),
+        RowColorAlpha(L"Playback icon color", L"PlayerMenuSettings.miniPlayerButtonColor", L"",
+                      L"Playback icon opacity", L"PlayerMenuSettings.miniPlayerButtonOpacity", L"100"),
+        RowCombo(L"Controls alignment", L"PlayerMenuSettings.miniPlayerControlsAlign", L"auto",
+                 { {L"auto", L"Auto"}, {L"left", L"Left"}, {L"center", L"Center"}, {L"right", L"Right"} }),
     };
 
     const std::vector<ComboOption> miniPlayerIconStyleOptions = {
@@ -25032,22 +27193,108 @@ COLD_UNOPTIMIZED static SettingCategory BuildPlayerMenuCategory() {
         {L"fluent_filled", L"Segoe Fluent Icons (Filled)"}, {L"mdl2_outline", L"Segoe MDL2 Assets (Outline)"},
         {L"mdl2_filled", L"Segoe MDL2 Assets (Filled)"}
     };
+
+    SettingCard accentCard;
+    accentCard.title = L"Accent";
+    accentCard.rows = {
+        WithDesc(RowCombo(L"Accent color source", L"PlayerMenuSettings.miniPlayerAccentMode", L"auto",
+                          { {L"auto", L"Auto (each element keeps its own color)"},
+                            {L"album", L"Album color"},
+                            {L"album_gradient", L"Album gradient"},
+                            {L"custom", L"Custom color"},
+                            {L"custom_gradient", L"Custom gradient"},
+                            {L"liquid_glass", L"Liquid glass"} }),
+                 L"Colors the now-playing bar, the seek bar and the interactive highlights. Album modes read the cover live; with no cover they use the accent color."),
+        RowColor(L"Accent color", L"PlayerMenuSettings.miniPlayerAccentColor", L"-1 -1 -1"),
+        WithExample(RowTextAllowEmpty(L"Accent gradient stops", L"PlayerMenuSettings.miniPlayerAccentGradient"),
+                    L"255 0 90@0>120 40 255@0.5>0 200 255@1"),
+        RowSlider(L"Accent gradient angle", L"PlayerMenuSettings.miniPlayerAccentAngle", L"0", 0, 360),
+        RowSlider(L"Accent opacity", L"PlayerMenuSettings.miniPlayerAccentOpacity", L"100", 0, 100),
+    };
+
+    SettingCard iconsCard;
+    iconsCard.title = L"Icons";
+    iconsCard.rows = {
+        WithDesc(RowCombo(L"Icon style", L"PlayerMenuSettings.miniPlayerIconStyle", L"fluent_filled", miniPlayerIconStyleOptions),
+                 L"For the menu's own buttons and the icon tray."),
+        WithDesc(RowTextAllowEmpty(L"Shuffle icon (hex)", L"PlayerMenuSettings.miniPlayerGlyphShuffle"),
+                 L"A glyph code like E8A7, or the character itself. Empty keeps the icon style's own."),
+        RowTextAllowEmpty(L"Previous icon (hex)", L"PlayerMenuSettings.miniPlayerGlyphPrev"),
+        RowTextAllowEmpty(L"Play icon (hex)", L"PlayerMenuSettings.miniPlayerGlyphPlay"),
+        RowTextAllowEmpty(L"Pause icon (hex)", L"PlayerMenuSettings.miniPlayerGlyphPause"),
+        RowTextAllowEmpty(L"Next icon (hex)", L"PlayerMenuSettings.miniPlayerGlyphNext"),
+        WithDesc(RowTextAllowEmpty(L"Repeat icon (hex)", L"PlayerMenuSettings.miniPlayerGlyphRepeat"),
+                 L"Replaces all three repeat states."),
+        WithDesc(RowTextAllowEmpty(L"Open-app tray icon (hex)", L"PlayerMenuSettings.miniPlayerGlyphOpenApp"),
+                 L"E8A7 is the default; E720 is a microphone, E8F2 a chat bubble."),
+        WithDesc(RowTextAllowEmpty(L"Lyrics tray icon (hex)", L"PlayerMenuSettings.miniPlayerGlyphLyrics"), L"E8BD is the default."),
+        WithDesc(RowTextAllowEmpty(L"Visualizer tray icon, app (hex)", L"PlayerMenuSettings.miniPlayerGlyphVizApp"), L"E8D6 is the default."),
+        WithDesc(RowTextAllowEmpty(L"Visualizer tray icon, all audio (hex)", L"PlayerMenuSettings.miniPlayerGlyphVizAll"), L"E767 is the default."),
+        WithDesc(RowTextAllowEmpty(L"Settings tray icon (hex)", L"PlayerMenuSettings.miniPlayerGlyphSettings"), L"E713 is the default."),
+    };
+
+    // Uploaded image icons: one dropdown per button, the library's files as
+    // the choices. The library card below manages the files themselves.
+    const auto miniIconLib = MiniIconLibrary();
+    std::vector<ComboOption> miniIconImgOptions = { {L"", L"Default (glyph)"} };
+    for (const auto& ic : miniIconLib)
+        miniIconImgOptions.push_back({ ic.stem, ic.name });
+    auto iconImgCombo = [&](MiniIconSlot slot) {
+        return RowCombo(MiniIconSlotLabel(slot),
+                        L"PlayerMenuSettings.miniPlayerIconImg" + std::wstring(MiniIconSlotSuffix(slot)),
+                        L"", miniIconImgOptions);
+    };
+    SettingRow imgScaleRow = RowSlider(L"Icon image size", L"PlayerMenuSettings.miniPlayerIconImgScale", L"100", 25, 400);
+    imgScaleRow.sliderSuffix = L"%";
+    SettingRow imgOpacityRow = RowSlider(L"Icon image opacity", L"PlayerMenuSettings.miniPlayerIconImgOpacity", L"100", 0, 100);
+    imgOpacityRow.sliderSuffix = L"%";
+
+    SettingCard imgCard;
+    imgCard.title = L"Icon images";
+    imgCard.rows = {
+        WithDesc(RowAction(L"Icon library", L"Upload images…", L"__icons_upload"),
+                 L"PNG, JPG, WebP, GIF, BMP or SVG. An image replaces its button's glyph; the glyph rows above still apply when no image is picked."),
+        iconImgCombo(MiniIconSlot::Shuffle),
+        iconImgCombo(MiniIconSlot::Prev),
+        iconImgCombo(MiniIconSlot::Play),
+        iconImgCombo(MiniIconSlot::Pause),
+        iconImgCombo(MiniIconSlot::Next),
+        iconImgCombo(MiniIconSlot::Repeat),
+        iconImgCombo(MiniIconSlot::OpenApp),
+        iconImgCombo(MiniIconSlot::Lyrics),
+        iconImgCombo(MiniIconSlot::VizApp),
+        iconImgCombo(MiniIconSlot::VizAll),
+        iconImgCombo(MiniIconSlot::Settings),
+        WithDesc(RowColorAllowEmpty(L"Icon tint color", L"PlayerMenuSettings.miniPlayerIconImgTint"),
+                 L"Recolors every uploaded icon as a silhouette. Empty keeps their own colors."),
+        WithDesc(imgScaleRow, L"Percent of the glyph's size."),
+        imgOpacityRow,
+        WithDesc(RowAction(L"Icon images", L"Reset all to glyphs", L"__icons_reset"),
+                 L"Clears every image pick above."),
+    };
+
+    SettingCard libCard;
+    libCard.title = L"Icon library";
+    libCard.rows = {};
+    if (miniIconLib.empty()) {
+        libCard.rows.push_back(RowAction(L"(no icons yet)", L"Upload images…", L"__icons_upload"));
+    } else {
+        for (const auto& ic : miniIconLib)
+            libCard.rows.push_back(RowAction(ic.name, L"Manage…", L"__icon_manage:" + ic.stem));
+    }
+
     SettingCard style;
     style.title = L"Style";
     style.rows = {
-        WithDesc(RowCombo(L"Icon style", L"PlayerMenuSettings.miniPlayerIconStyle", L"fluent_filled", miniPlayerIconStyleOptions),
-                 L"For the menu's own buttons."),
         RowSlider(L"Menu corner radius", L"PlayerMenuSettings.miniPlayerCornerRadius", L"6", 0, 24),
-        WithDesc(RowCombo(L"Menu background", L"PlayerMenuSettings.miniPlayerBackground", L"acrylic",
-                          { {L"acrylic", L"Acrylic"}, {L"solid", L"Solid color"},
-                            {L"album_gradient", L"Album colors gradient"}, {L"album_art_blur", L"Blurred album cover"},
-                            {L"mica", L"Mica"}, {L"mica_alt", L"Mica Alt"} }),
-                 L"Album modes fall back to acrylic without a cover."),
-        WithDesc(RowColorAlpha(L"Menu background color", L"PlayerMenuSettings.miniPlayerBackgroundColor", L"242 242 242$36 36 36",
-                               L"Menu background opacity", L"PlayerMenuSettings.miniPlayerBackgroundOpacity"),
-                 L"For \"Solid color\"."),
-        WithDesc(RowSlider(L"Menu transparency", L"PlayerMenuSettings.miniPlayerMaterialTransparency", L"0", 0, 100),
-                 L"For Acrylic and Mica. 0 is Windows' own look."),
+        WithDesc(RowSlider(L"Menu shadow", L"PlayerMenuSettings.miniPlayerShadow", L"50", 0, 100),
+                 L"0 is none."),
+        WithDesc(RowSlider(L"Menu width", L"PlayerMenuSettings.miniPlayerWidth", L"0", 0, 800),
+                 L"0 keeps each layout's own width."),
+        WithDesc(RowSlider(L"Seek bar thickness", L"PlayerMenuSettings.miniPlayerSeekBarThickness", L"0", 0, 10),
+                 L"0 is Windows' own."),
+        WithDesc(RowBool(L"Seek bar knob", L"PlayerMenuSettings.miniPlayerSeekBarKnob"),
+                 L"The round handle on the seek bar. Off, the bar is a plain line."),
         WithDesc(RowBool(L"Seek bar hover effect", L"PlayerMenuSettings.miniPlayerSeekBarHoverEffect"),
                  L"Off keeps the exact color on hover."),
         RowColorAlpha(L"Seek bar color", L"PlayerMenuSettings.miniPlayerSeekBarColor", L"-3 -3 -3",
@@ -25060,7 +27307,7 @@ COLD_UNOPTIMIZED static SettingCategory BuildPlayerMenuCategory() {
     SettingCategory cat;
     cat.label = L"Mini player menu";
     cat.badge = L"\uE8D6";
-    cat.cards = { general, nearCard, screenCard, contents, style };
+    cat.cards = { general, nearCard, screenCard, contents, layoutCard, backdrop, coverCard, textCard, seekCard, controlsCard, accentCard, iconsCard, imgCard, libCard, style };
     cat.enabledRow = WithDesc(RowBool(L"Mini player menu", L"PlayerMenuSettings.miniPlayerEnabled"),
                               L"Off: \"Open mini player menu\" clicks do nothing.");
     return cat;
@@ -25111,6 +27358,16 @@ static const SettingsPreset SETTINGS_PRESETS[] = {
       L"  VisualizerFunctionsSettings:\n    vizEnabled: 1\n"
       L"AppearanceSettings:\n  BackgroundStyleSettings:\n    backgroundType: 'album_art_blur'\n    blurOverlay: 'auto'\n    blurOverlayStrength: 40\n"
       L"  VisualizerStyleSettings:\n    vizColor: '-6 -6 -5>-6 -6 -1'\n" },
+    { L"mini_liquid", L"Mini player: Liquid glass", L"A glassy expanded player with a liquid-glass accent.",
+      L"PlayerMenuSettings:\n  miniPlayerBackground: 'glass'\n  miniPlayerGlassTint: '255 255 255$30 30 30'\n"
+      L"  miniPlayerAccentMode: 'liquid_glass'\n  miniPlayerAccentColor: '120 170 255'\n  miniPlayerAccentAngle: 115\n" },
+    { L"mini_album", L"Mini player: Album art", L"The cover art behind the expanded player, accented by its own colors.",
+      L"PlayerMenuSettings:\n  miniPlayerBackground: 'album_art_blur'\n  miniPlayerAlbumBlurRadius: 30\n  miniPlayerDimOpacity: 35\n"
+      L"  miniPlayerAccentMode: 'album_gradient'\n  miniPlayerAccentAngle: 0\n" },
+    { L"mini_neon", L"Mini player: Neon", L"A dark glass card with a custom gradient accent.",
+      L"PlayerMenuSettings:\n  miniPlayerBackground: 'glass'\n  miniPlayerGlassTint: '10 10 24'\n  miniPlayerGlassTintOpacity: 55\n"
+      L"  miniPlayerAccentMode: 'custom_gradient'\n  miniPlayerAccentGradient: '255 0 140@0>120 40 255@0.5>0 200 255@1'\n"
+      L"  miniPlayerAccentAngle: 90\n" },
 };
 
 // Before gradients were a color of their own: "Album gradient", or "Two colors"
@@ -26302,6 +28559,10 @@ static void ApplySettingsLiveNow() {
         try { LoadSettings(); } catch (...) { Wh_Log(L"[apply] LoadSettings threw (C++ exception)"); }
         Wh_Log(L"[apply] ApplySettings...");
         try { ApplySettings(); } catch (...) { Wh_Log(L"[apply] ApplySettings threw (C++ exception)"); }
+        if (g_miniPlayerFlyoutOpen && g_miniPlayerSettingsChanged.exchange(false)) {
+            Wh_Log(L"[apply] mini player settings changed, rebuilding the open flyout");
+            try { UI::ReopenMiniPlayer(); } catch (...) { LOG_IGNORED_EXCEPTION(); }
+        }
         g_applyingSettings = false;
         Wh_Log(L"[apply] on player thread: DONE ok");
     }, nullptr);
@@ -26752,6 +29013,7 @@ static bool HasUnsavedSettings() {
 static std::atomic<bool> g_settingsDraftDirty{false};
 
 static void SetOverrideLive(const std::wstring& key, const std::wstring& value) {
+    if (key.starts_with(L"PlayerMenuSettings.")) g_miniPlayerSettingsChanged = true;
     SetSettingOverrideRaw(key, value);
     g_settingsDraftDirty = true;
 }
@@ -28462,14 +30724,65 @@ static const RowRule ROW_RULES[] = {
     { L"AppearanceSettings.VisualizerStyleSettings.vizBarCornerRadius", 147, true, L"MainSettings.VisualizerFunctionsSettings.vizStyle", L"line" },
     { L"PlayerMenuSettings.PlayerMenuSettingsNear.", 135, false, L"PlayerMenuSettings.placementMode", L"near" },
     { L"PlayerMenuSettings.PlayerMenuSettingsScreen.", 136, false, L"PlayerMenuSettings.placementMode", L"screen" },
-    { L"PlayerMenuSettings.miniPlayerBackgroundColor", 137, false, L"PlayerMenuSettings.miniPlayerBackground", L"solid" },
-    { L"PlayerMenuSettings.miniPlayerBackgroundOpacity", 138, false, L"PlayerMenuSettings.miniPlayerBackground", L"solid|album_gradient" },
-    { L"PlayerMenuSettings.miniPlayerMaterialTransparency", 6430, false, L"PlayerMenuSettings.miniPlayerBackground", L"acrylic|mica|mica_alt" },
+    { L"PlayerMenuSettings.miniPlayerBackgroundColor", 137, false, L"PlayerMenuSettings.miniPlayerBackground", L"solid|gradient" },
+    { L"PlayerMenuSettings.miniPlayerBackgroundColor2", 6800, false, L"PlayerMenuSettings.miniPlayerBackground", L"gradient" },
+    { L"PlayerMenuSettings.miniPlayerBackgroundOpacity", 138, false, L"PlayerMenuSettings.miniPlayerBackground", L"solid|gradient|album_art|album_art_blur|album_gradient" },
+    { L"PlayerMenuSettings.miniPlayerGradientAngle", 6801, false, L"PlayerMenuSettings.miniPlayerBackground", L"gradient" },
+    { L"PlayerMenuSettings.miniPlayerGradientBalance", 6802, false, L"PlayerMenuSettings.miniPlayerBackground", L"gradient" },
+    { L"PlayerMenuSettings.miniPlayerGlassTint", 6803, false, L"PlayerMenuSettings.miniPlayerBackground", L"glass|acrylic_thin|frosted" },
+    { L"PlayerMenuSettings.miniPlayerGlassTintOpacity", 6804, false, L"PlayerMenuSettings.miniPlayerBackground", L"glass|acrylic_thin|frosted" },
+    { L"PlayerMenuSettings.miniPlayerGlassLuminosity", 6805, false, L"PlayerMenuSettings.miniPlayerBackground", L"glass|acrylic_thin|frosted" },
+    { L"PlayerMenuSettings.miniPlayerGlassEdge", 6806, false, L"PlayerMenuSettings.miniPlayerBackground", L"glass|acrylic_thin|frosted" },
+    { L"PlayerMenuSettings.miniPlayerGlassEdgeColor", 6807, false, L"PlayerMenuSettings.miniPlayerBackground", L"glass|acrylic_thin|frosted" },
+    { L"PlayerMenuSettings.miniPlayerGlassEdgeOpacity", 6808, false, L"PlayerMenuSettings.miniPlayerBackground", L"glass|acrylic_thin|frosted" },
+    { L"PlayerMenuSettings.miniPlayerMaterialTransparency", 6430, false, L"PlayerMenuSettings.miniPlayerBackground", L"acrylic|glass|acrylic_thin|frosted|mica|mica_alt" },
+    { L"PlayerMenuSettings.miniPlayerAlbumBlurRadius", 6809, false, L"PlayerMenuSettings.miniPlayerBackground", L"album_art|album_art_blur" },
+    { L"PlayerMenuSettings.miniPlayerAlbumArtOpacity", 6810, false, L"PlayerMenuSettings.miniPlayerBackground", L"album_art|album_art_blur" },
+    { L"PlayerMenuSettings.miniPlayerDimColor", 6811, false, L"PlayerMenuSettings.miniPlayerBackground", L"album_art|album_art_blur|album_gradient" },
+    { L"PlayerMenuSettings.miniPlayerDimOpacity", 6812, false, L"PlayerMenuSettings.miniPlayerBackground", L"album_art|album_art_blur|album_gradient" },
+    { L"PlayerMenuSettings.miniPlayerDimGradient", 6813, false, L"PlayerMenuSettings.miniPlayerBackground", L"album_art|album_art_blur|album_gradient" },
+    { L"PlayerMenuSettings.miniPlayerShowSeekTimes", 6814, false, L"PlayerMenuSettings.miniPlayerShowSeekBar", L"true" },
+    { L"PlayerMenuSettings.miniPlayerSeekOpacity", 6815, false, L"PlayerMenuSettings.miniPlayerShowSeekBar", L"true" },
+    { L"PlayerMenuSettings.miniPlayerShowShuffle", 6816, false, L"PlayerMenuSettings.miniPlayerShowControls", L"true" },
+    { L"PlayerMenuSettings.miniPlayerShowPrevious", 6817, false, L"PlayerMenuSettings.miniPlayerShowControls", L"true" },
+    { L"PlayerMenuSettings.miniPlayerShowPlayPause", 6818, false, L"PlayerMenuSettings.miniPlayerShowControls", L"true" },
+    { L"PlayerMenuSettings.miniPlayerShowNext", 6819, false, L"PlayerMenuSettings.miniPlayerShowControls", L"true" },
+    { L"PlayerMenuSettings.miniPlayerShowRepeat", 6820, false, L"PlayerMenuSettings.miniPlayerShowControls", L"true" },
+    { L"PlayerMenuSettings.miniPlayerControlOrder", 6821, false, L"PlayerMenuSettings.miniPlayerShowControls", L"true" },
+    { L"PlayerMenuSettings.miniPlayerButtonSize", 6822, false, L"PlayerMenuSettings.miniPlayerShowControls", L"true" },
+    { L"PlayerMenuSettings.miniPlayerButtonIconSize", 6823, false, L"PlayerMenuSettings.miniPlayerShowControls", L"true" },
+    { L"PlayerMenuSettings.miniPlayerButtonSpacing", 6824, false, L"PlayerMenuSettings.miniPlayerShowControls", L"true" },
+    { L"PlayerMenuSettings.miniPlayerButtonCornerRadius", 6825, false, L"PlayerMenuSettings.miniPlayerShowControls", L"true" },
+    { L"PlayerMenuSettings.miniPlayerButtonColor", 6826, false, L"PlayerMenuSettings.miniPlayerShowControls", L"true" },
+    { L"PlayerMenuSettings.miniPlayerButtonOpacity", 6827, false, L"PlayerMenuSettings.miniPlayerShowControls", L"true" },
+    { L"PlayerMenuSettings.miniPlayerControlsAlign", 6828, false, L"PlayerMenuSettings.miniPlayerShowControls", L"true" },
+    { L"PlayerMenuSettings.miniPlayerArtSize", 6829, false, L"PlayerMenuSettings.miniPlayerShowCover", L"true" },
+    { L"PlayerMenuSettings.miniPlayerArtStretch", 6830, false, L"PlayerMenuSettings.miniPlayerShowCover", L"true" },
+    { L"PlayerMenuSettings.miniPlayerArtCornerRadius", 6831, false, L"PlayerMenuSettings.miniPlayerShowCover", L"true" },
+    { L"PlayerMenuSettings.miniPlayerArtBorder", 6832, false, L"PlayerMenuSettings.miniPlayerShowCover", L"true" },
+    { L"PlayerMenuSettings.miniPlayerArtBorderColor", 6833, false, L"PlayerMenuSettings.miniPlayerShowCover", L"true" },
+    { L"PlayerMenuSettings.miniPlayerArtBorderOpacity", 6834, false, L"PlayerMenuSettings.miniPlayerShowCover", L"true" },
+    { L"PlayerMenuSettings.miniPlayerArtBorderThickness", 6835, false, L"PlayerMenuSettings.miniPlayerShowCover", L"true" },
+    { L"PlayerMenuSettings.miniPlayerArtOpacity", 6836, false, L"PlayerMenuSettings.miniPlayerShowCover", L"true" },
+    { L"PlayerMenuSettings.miniPlayerArtSpin", 6837, false, L"PlayerMenuSettings.miniPlayerShowCover", L"true" },
+    { L"PlayerMenuSettings.miniPlayerTextAlign", 6838, false, L"PlayerMenuSettings.miniPlayerShowTitle", L"true" },
+    { L"PlayerMenuSettings.miniPlayerTitleFontSize", 6839, false, L"PlayerMenuSettings.miniPlayerShowTitle", L"true" },
+    { L"PlayerMenuSettings.miniPlayerTitleColor", 6840, false, L"PlayerMenuSettings.miniPlayerShowTitle", L"true" },
+    { L"PlayerMenuSettings.miniPlayerTitleOpacity", 6841, false, L"PlayerMenuSettings.miniPlayerShowTitle", L"true" },
+    { L"PlayerMenuSettings.miniPlayerTitleWeight", 6842, false, L"PlayerMenuSettings.miniPlayerShowTitle", L"true" },
+    { L"PlayerMenuSettings.miniPlayerArtistFontSize", 6843, false, L"PlayerMenuSettings.miniPlayerShowArtist", L"true" },
+    { L"PlayerMenuSettings.miniPlayerArtistColor", 6844, false, L"PlayerMenuSettings.miniPlayerShowArtist", L"true" },
+    { L"PlayerMenuSettings.miniPlayerArtistOpacity", 6845, false, L"PlayerMenuSettings.miniPlayerShowArtist", L"true" },
+    { L"PlayerMenuSettings.miniPlayerAccentColor", 6850, false, L"PlayerMenuSettings.miniPlayerAccentMode", L"custom|liquid_glass" },
+    { L"PlayerMenuSettings.miniPlayerAccentGradient", 6851, false, L"PlayerMenuSettings.miniPlayerAccentMode", L"custom_gradient" },
+    { L"PlayerMenuSettings.miniPlayerAccentAngle", 6852, false, L"PlayerMenuSettings.miniPlayerAccentMode", L"album_gradient|custom_gradient|liquid_glass" },
+    { L"PlayerMenuSettings.miniPlayerAccentOpacity", 6853, false, L"PlayerMenuSettings.miniPlayerAccentMode", L"album|album_gradient|custom|custom_gradient|liquid_glass" },
     { L"NotificationSettings.successSound", 6431, false, L"NotificationSettings.showSuccessNotification", L"true" },
     { L"NotificationSettings.successSoundFile", 6432, false, L"NotificationSettings.showSuccessNotification", L"true" },
     { L"NotificationSettings.successSoundFile", 6432, false, L"NotificationSettings.successSound", L"custom" },
     { L"AppearanceSettings.AlbumArtDisplaySettings.morphArtShape", 6407, true, L"AppearanceSettings.AlbumArtDisplaySettings.albumArtDisc", L"true" },
     { L"AppearanceSettings.AlbumArtDisplaySettings.albumArtCornerRadius", 6408, true, L"AppearanceSettings.AlbumArtDisplaySettings.albumArtDisc", L"true" },
+
 };
 
 static std::wstring RuleCurrentValue(const wchar_t* key) {
@@ -29045,6 +31358,246 @@ static void AfterSettingsImported(int taken) {
     MessageBoxW(s_hostWnd, msg.c_str(), Loc(L"Paste settings").c_str(), MB_OK | (taken > 0 ? MB_ICONINFORMATION : MB_ICONWARNING));
 }
 
+// ---- Mini player icon library: the files behind the Icon images card ----
+// The pictures are %LOCALAPPDATA%\FluentMedia\Icons files (see MiniIconDir);
+// these are the settings window's side of them.
+
+// The system's file picker, parented to the settings window. Multi picks when
+// `multi`. Fills outPaths with the chosen files' full paths.
+static int PickImageFiles(std::vector<std::wstring>& outPaths, bool multi) {
+    outPaths.clear();
+    winrt::com_ptr<IFileOpenDialog> dlg;
+    if (FAILED(CoCreateInstance(CLSID_FileOpenDialog, nullptr, CLSCTX_INPROC_SERVER,
+                                IID_PPV_ARGS(dlg.put()))))
+        return 0;
+    DWORD opts = 0;
+    dlg->GetOptions(&opts);
+    dlg->SetOptions(opts | FOS_FILEMUSTEXIST | FOS_PATHMUSTEXIST | (multi ? FOS_ALLOWMULTISELECT : 0));
+    static const COMDLG_FILTERSPEC filters[] = {
+        { L"Images", L"*.png;*.jpg;*.jpeg;*.webp;*.gif;*.bmp;*.svg;*.ico" },
+        { L"All files", L"*.*" }
+    };
+    dlg->SetFileTypes(2, filters);
+    dlg->SetTitle(L"Choose icons");
+    if (FAILED(dlg->Show(s_hostWnd))) return 0;
+    winrt::com_ptr<IShellItem> single;
+    if (SUCCEEDED(dlg->GetResult(single.put()))) {
+        wchar_t* p = nullptr;
+        if (SUCCEEDED(single->GetDisplayName(SIGDN_FILESYSPATH, &p)) && p) {
+            outPaths.push_back(p);
+            CoTaskMemFree(p);
+        }
+        return (int)outPaths.size();
+    }
+    winrt::com_ptr<IShellItemArray> items;
+    if (FAILED(dlg->GetResults(items.put()))) return 0;
+    DWORD n = 0;
+    items->GetCount(&n);
+    for (DWORD i = 0; i < n; i++) {
+        winrt::com_ptr<IShellItem> it;
+        if (FAILED(items->GetItemAt(i, it.put()))) continue;
+        wchar_t* p = nullptr;
+        if (SUCCEEDED(it->GetDisplayName(SIGDN_FILESYSPATH, &p)) && p) {
+            outPaths.push_back(p);
+            CoTaskMemFree(p);
+        }
+    }
+    return (int)outPaths.size();
+}
+
+static std::wstring MiniIconLower(std::wstring s) {
+    for (auto& c : s) c = (wchar_t)towlower(c);
+    return s;
+}
+
+// Copies picked files into the library under fresh stems; returns how many
+// landed. Names default to the file's own stem prettified.
+static int UploadMiniIcons() {
+    std::vector<std::wstring> paths;
+    if (PickImageFiles(paths, true) <= 0) return 0;
+    const std::wstring dir = MiniIconDir();
+    auto names = MiniIconNameMap();
+    std::set<std::wstring> used;
+    for (const auto& f : MiniIconLibrary()) used.insert(MiniIconLower(f.stem));
+    int added = 0;
+    for (const auto& src : paths) {
+        const std::filesystem::path sp(src);
+        std::wstring ext = sp.extension().wstring();
+        for (auto& c : ext) c = (wchar_t)towlower(c);
+        if (!MiniIconExtOk(ext)) continue;
+        const std::wstring base = MiniIconStemFromName(sp.stem().wstring());
+        std::wstring stem = base.empty() ? L"icon" : base;
+        for (int n = 2; used.count(MiniIconLower(stem)); n++)
+            stem = (base.empty() ? L"icon" : base) + L"_" + std::to_wstring(n);
+        std::error_code ec;
+        std::filesystem::copy_file(sp, std::filesystem::path(dir) / (stem + ext), ec);
+        if (ec) continue;
+        names[stem] = MiniIconPrettyName(stem);
+        used.insert(MiniIconLower(stem));
+        added++;
+    }
+    if (added) SaveMiniIconNameMap(names);
+    return added;
+}
+
+// Swaps an icon's file for a newly picked one, keeping its stem (and so every
+// button it's assigned to).
+static bool ReplaceMiniIconFile(const std::wstring& stem) {
+    MiniIconFile f;
+    if (!MiniIconFindFile(stem, f)) return false;
+    std::vector<std::wstring> paths;
+    if (PickImageFiles(paths, false) <= 0) return false;
+    const std::filesystem::path sp(paths[0]);
+    std::wstring ext = sp.extension().wstring();
+    for (auto& c : ext) c = (wchar_t)towlower(c);
+    if (!MiniIconExtOk(ext)) {
+        MessageBoxW(s_hostWnd, Loc(L"That file type can't be an icon. Use PNG, JPG, WebP, GIF, BMP, SVG or ICO.").c_str(),
+                    Loc(L"Icon library").c_str(), MB_OK | MB_ICONWARNING);
+        return false;
+    }
+    const std::wstring dir = MiniIconDir();
+    std::error_code ec;
+    for (const auto& de : std::filesystem::directory_iterator(dir, ec)) {
+        if (!de.is_regular_file(ec)) continue;
+        const auto p = de.path();
+        if (_wcsicmp(p.stem().wstring().c_str(), f.stem.c_str()) != 0) continue;
+        std::wstring e = p.extension().wstring();
+        for (auto& c : e) c = (wchar_t)towlower(c);
+        if (MiniIconExtOk(e)) std::filesystem::remove(p, ec);
+    }
+    ec.clear();
+    std::filesystem::copy_file(sp, std::filesystem::path(dir) / (f.stem + ext),
+                               std::filesystem::copy_options::overwrite_existing, ec);
+    return !ec;
+}
+
+// Deletes an icon's files, its name and every button pick that used it.
+static void DeleteMiniIconFile(const std::wstring& stem) {
+    const std::wstring dir = MiniIconDir();
+    std::error_code ec;
+    for (const auto& de : std::filesystem::directory_iterator(dir, ec)) {
+        if (!de.is_regular_file(ec)) continue;
+        const auto p = de.path();
+        if (_wcsicmp(p.stem().wstring().c_str(), stem.c_str()) == 0)
+            std::filesystem::remove(p, ec);
+    }
+    {
+        auto names = MiniIconNameMap();
+        for (auto it = names.begin(); it != names.end();) {
+            if (_wcsicmp(it->first.c_str(), stem.c_str()) == 0) it = names.erase(it);
+            else ++it;
+        }
+        SaveMiniIconNameMap(names);
+    }
+    // Clear the picks, in the window's edits and in what's already saved.
+    static const wchar_t* const slots[] = {
+        L"Shuffle", L"Prev", L"Play", L"Pause", L"Next", L"Repeat",
+        L"OpenApp", L"Lyrics", L"VizApp", L"VizAll", L"Settings"
+    };
+    for (const wchar_t* s : slots) {
+        const std::wstring key = L"PlayerMenuSettings.miniPlayerIconImg" + std::wstring(s);
+        std::wstring cur = GetSettingOverride(key, L"\x1f");
+        if (cur == L"\x1f") {
+            PCWSTR p = Wh_GetStringSetting(key.c_str());
+            cur = p ? p : L"";
+            Wh_FreeStringSetting(p);
+        }
+        if (_wcsicmp(cur.c_str(), stem.c_str()) == 0)
+            SaveSingleSetting(key, L"");
+    }
+    ApplySettingsLiveNow();
+    if (s_hostWnd) PostMessageW(s_hostWnd, WM_XS_REFRESH, 0, 0);
+}
+
+// The Manage flyout on an icon's row: preview, rename, replace, delete.
+static void ShowMiniIconManageFlyout(wuxc::Button const& anchor, const std::wstring& stem) {
+    using winrt::hstring;
+    using winrt::Windows::Foundation::IInspectable;
+    MiniIconFile f;
+    if (!MiniIconFindFile(stem, f)) return;
+
+    wuxc::StackPanel body;
+    body.Spacing(10);
+    body.Width(250);
+
+    wuxc::Grid previewBox;
+    previewBox.Width(56); previewBox.Height(56);
+    previewBox.HorizontalAlignment(wux::HorizontalAlignment::Center);
+    previewBox.Background(Brush(0, 0, 0, 0));
+    if (auto img = MakeMiniIconImage(f.stem, 44.0)) {
+        previewBox.Children().Append(img);
+    } else {
+        wuxc::TextBlock bad;
+        bad.Text(hstring{ Loc(L"No preview") });
+        bad.FontSize(10);
+        bad.Opacity(0.6);
+        bad.HorizontalAlignment(wux::HorizontalAlignment::Center);
+        bad.VerticalAlignment(wux::VerticalAlignment::Center);
+        previewBox.Children().Append(bad);
+    }
+    body.Children().Append(previewBox);
+
+    wuxc::TextBlock fileLine;
+    fileLine.Text(hstring{ f.name + L"  (" + f.stem + f.ext + L")" });
+    fileLine.FontSize(11);
+    fileLine.Opacity(0.7);
+    fileLine.TextTrimming(wux::TextTrimming::CharacterEllipsis);
+    body.Children().Append(fileLine);
+
+    wuxc::TextBox nameBox;
+    StyleTextBox(nameBox);
+    nameBox.Text(hstring{ f.name });
+    nameBox.PlaceholderText(hstring{ Loc(L"Name") });
+    body.Children().Append(nameBox);
+
+    auto mkBtn = [](const std::wstring& label, bool accent = false) {
+        wuxc::Button b;
+        if (accent) StyleAccentButton(b); else StyleButton(b);
+        SetButtonLabel(b, label);
+        b.HorizontalAlignment(wux::HorizontalAlignment::Stretch);
+        b.Padding(wux::Thickness{ 11, 5, 11, 6 });
+        return b;
+    };
+
+    wuxc::Button saveName = mkBtn(Loc(L"Save name"), true);
+    wuxc::Button replace   = mkBtn(Loc(L"Replace image…"));
+    wuxc::Button del       = mkBtn(Loc(L"Delete"));
+    if (auto t = del.Content().try_as<wuxc::TextBlock>())
+        t.Foreground(s_light ? Brush(255, 0xC4, 0x2B, 0x1C) : Brush(255, 0xFF, 0x99, 0xA4));
+    body.Children().Append(saveName);
+    body.Children().Append(replace);
+    body.Children().Append(del);
+
+    wuxc::Flyout fly;
+    fly.Content(body);
+    wux::Style presenter(winrt::xaml_typename<wuxc::FlyoutPresenter>());
+    presenter.Setters().Append(wux::Setter(wuxc::Control::CornerRadiusProperty(), winrt::box_value(wux::CornerRadius{ 8, 8, 8, 8 })));
+    fly.FlyoutPresenterStyle(presenter);
+
+    const std::wstring stemCopy = stem;
+    saveName.Click([nameBox, stemCopy](IInspectable const&, wux::RoutedEventArgs const&) {
+        auto names = MiniIconNameMap();
+        const std::wstring nn = MiniIconCleanName(std::wstring{ nameBox.Text() });
+        if (nn.empty()) names.erase(stemCopy); else names[stemCopy] = nn;
+        SaveMiniIconNameMap(names);
+        if (s_hostWnd) PostMessageW(s_hostWnd, WM_XS_REFRESH, 0, 0);
+    });
+    replace.Click([stemCopy](IInspectable const&, wux::RoutedEventArgs const&) {
+        if (ReplaceMiniIconFile(stemCopy)) {
+            ApplySettingsLiveNow();
+            if (s_hostWnd) PostMessageW(s_hostWnd, WM_XS_REFRESH, 0, 0);
+        }
+    });
+    del.Click([stemCopy](IInspectable const&, wux::RoutedEventArgs const&) {
+        if (MessageBoxW(s_hostWnd, Loc(L"Delete this icon and clear it from every button that uses it?").c_str(),
+                        Loc(L"Icon library").c_str(), MB_YESNO | MB_ICONWARNING | MB_DEFBUTTON2) != IDYES)
+            return;
+        DeleteMiniIconFile(stemCopy);
+    });
+
+    fly.ShowAt(anchor);
+}
+
 // What a Tools row's button does.
 static void WireActionButton(wuxc::Button const& b, const std::wstring& id) {
     using winrt::Windows::Foundation::IInspectable;
@@ -29101,6 +31654,30 @@ static void WireActionButton(wuxc::Button const& b, const std::wstring& id) {
         AttachBugReportForm(b);
         if (auto t = b.Content().try_as<wuxc::TextBlock>())  // Windows 11's critical red
             t.Foreground(s_light ? Brush(255, 0xC4, 0x2B, 0x1C) : Brush(255, 0xFF, 0x99, 0xA4));
+    } else if (id == L"__icons_upload") {
+        b.Click([](winrt::Windows::Foundation::IInspectable const&, wux::RoutedEventArgs const&) {
+            if (UploadMiniIcons() > 0) {
+                ApplySettingsLiveNow();
+                if (s_hostWnd) PostMessageW(s_hostWnd, WM_XS_REFRESH, 0, 0);
+            }
+        });
+    } else if (id == L"__icons_reset") {
+        b.Click([](winrt::Windows::Foundation::IInspectable const&, wux::RoutedEventArgs const&) {
+            static const wchar_t* const slots[] = {
+                L"Shuffle", L"Prev", L"Play", L"Pause", L"Next", L"Repeat",
+                L"OpenApp", L"Lyrics", L"VizApp", L"VizAll", L"Settings"
+            };
+            for (const wchar_t* s : slots)
+                SaveSingleSetting(L"PlayerMenuSettings.miniPlayerIconImg" + std::wstring(s), L"");
+            ApplySettingsLiveNow();
+            if (s_hostWnd) PostMessageW(s_hostWnd, WM_XS_REFRESH, 0, 0);
+        });
+    } else if (id.rfind(L"__icon_manage:", 0) == 0) {
+        const std::wstring stem = id.substr(13);
+        b.Click([stem](winrt::Windows::Foundation::IInspectable const& sender, wux::RoutedEventArgs const&) {
+            if (auto btn = sender.try_as<wuxc::Button>())
+                ShowMiniIconManageFlyout(btn, stem);
+        });
     }
 }
 
@@ -35087,6 +37664,18 @@ void Wh_ModUninit() {
         const bool cancelled = tbWnd && RunFromWindowThread(tbWnd, [](void*) { xs::CancelLpPicRenders(); }, nullptr);
         for (int i = 0; xs::g_lpPicRenders.load() > 0 && (cancelled || i < 100); i++) Sleep(10);
     }
+
+    // The idle tray icon and the thread its callback window lives on.
+    SyncIdleTrayIcon(false);
+    if (g_idleTrayWnd && IsWindow(g_idleTrayWnd))
+        PostMessageW(g_idleTrayWnd, WM_CLOSE, 0, 0);   // its thread destroys it and quits
+    if (g_idleTrayThread) {
+        WaitForSingleObject(g_idleTrayThread, 3000);
+        CloseHandle(g_idleTrayThread); g_idleTrayThread = nullptr;
+    }
+    if (g_idleTrayReady) { CloseHandle(g_idleTrayReady); g_idleTrayReady = nullptr; }
+    if (g_idleTrayIcon) { DestroyIcon(g_idleTrayIcon); g_idleTrayIcon = nullptr; }
+    g_idleTrayWnd = nullptr;
 
     // Every thread the mod started, with no timeout: the DLL is freed as soon as
     // this returns. New workers are refused from here on. Workers go before the
